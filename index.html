@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b20">
+<title>HANEN — A World of Our Memories</title>
+<style>
+:root{--gold:#f4d99b;--lav:#d9c8ff;--ink:#090b20}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:Tahoma,Arial,sans-serif}
+body{overflow-x:hidden}
+.scene{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px 18px;background:
+radial-gradient(ellipse at 50% 78%,rgba(101,75,167,.34),transparent 42%),
+radial-gradient(ellipse at 15% 20%,rgba(54,76,145,.3),transparent 38%),
+linear-gradient(180deg,#080b20 0%,#151735 55%,#261d45 100%)}
+.scene:before,.scene:after{content:"";position:absolute;inset:0;pointer-events:none}
+.scene:before{background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 72% 13%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 38%,#f7dfae 50%,transparent 60%),radial-gradient(1px 1px at 32% 43%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 61% 63%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 20% 75%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 93% 82%,#fff 50%,transparent 60%);background-size:370px 300px;opacity:.8;animation:twinkle 5s ease-in-out infinite alternate}
+.scene:after{background:linear-gradient(0deg,rgba(7,8,25,.72),transparent 34%,transparent 70%,rgba(7,8,25,.18))}
+@keyframes twinkle{from{opacity:.45;transform:translateY(0)}to{opacity:1;transform:translateY(-7px)}}
+.moon{position:absolute;top:9%;left:12%;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8df,#e8d8ff 52%,#a9a2d9 100%);box-shadow:0 0 38px rgba(224,211,255,.35),0 0 100px rgba(173,159,255,.15)}
+.horizon{position:absolute;bottom:-8%;left:-15%;width:130%;height:36%;background:radial-gradient(ellipse at 50% 0%,rgba(119,103,172,.32),transparent 68%);border-radius:50%;filter:blur(8px)}
+.content{position:relative;z-index:2;width:min(680px,100%);text-align:center}
+.eyebrow{letter-spacing:.34em;color:#d8c8f2;font-size:11px;text-transform:uppercase;margin-bottom:18px;direction:ltr}
+h1{font-family:Georgia,serif;font-size:clamp(38px,9vw,76px);font-weight:400;letter-spacing:.04em;margin:0;color:#fff5df;text-shadow:0 0 28px rgba(235,211,255,.26);direction:ltr}
+.subtitle{font-size:15px;line-height:1.9;color:#d8d3ec;margin:14px auto 30px;max-width:440px}
+.portal-wrap{position:relative;width:190px;height:240px;margin:0 auto 25px;display:grid;place-items:center}
+.portal{position:relative;width:142px;height:190px;border-radius:50% 50% 46% 46%;border:2px solid rgba(245,220,164,.9);background:radial-gradient(ellipse at 50% 55%,rgba(199,179,255,.42),rgba(76,63,137,.24) 45%,rgba(10,12,34,.8) 72%);box-shadow:0 0 18px #c8b6ff,0 0 45px rgba(170,143,255,.72),inset 0 0 35px rgba(219,198,255,.42);animation:portalPulse 3s ease-in-out infinite;transform:perspective(500px) rotateY(-7deg)}
+.portal:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,241,204,.65);border-radius:50% 50% 46% 46%;box-shadow:inset 0 0 24px rgba(220,203,255,.45)}
+.portal:after{content:"";position:absolute;inset:24px 18px 16px;border-radius:50%;background:linear-gradient(145deg,rgba(230,218,255,.45),rgba(101,82,166,.12) 50%,rgba(245,217,155,.22));filter:blur(5px)}
+@keyframes portalPulse{0%,100%{filter:brightness(.9);box-shadow:0 0 14px #c8b6ff,0 0 36px rgba(170,143,255,.5),inset 0 0 28px rgba(219,198,255,.35)}50%{filter:brightness(1.2);box-shadow:0 0 24px #e4d3ff,0 0 70px rgba(170,143,255,.9),inset 0 0 40px rgba(219,198,255,.55)}}
+.portal-label{position:absolute;z-index:2;bottom:17px;color:#fff4d8;font:11px Georgia,serif;letter-spacing:.2em;direction:ltr}
+button{border:1px solid rgba(246,222,174,.78);background:linear-gradient(135deg,rgba(235,214,173,.2),rgba(185,160,237,.16));color:#fff5df;padding:14px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 24px rgba(211,188,255,.18);transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(211,188,255,.38)}
+.hint{font-size:11px;color:#aaa5c7;margin-top:17px}
+.hidden{display:none!important}
+.panel{position:relative;z-index:2;width:min(900px,100%);text-align:center}
+.panel h2{font:400 clamp(28px,6vw,44px) Georgia,serif;color:#fff2d6;direction:ltr;margin:0 0 12px}
+.panel p{color:#d8d3ec;line-height:1.8}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#050611;border:1px solid rgba(230,211,255,.35);border-radius:18px;overflow:hidden;box-shadow:0 18px 70px rgba(0,0,0,.4);margin:22px 0}
+#player{position:absolute;inset:0;width:100%;height:100%}
+.letter{max-width:650px;margin:20px auto 0;padding:30px 24px;color:#382d3e;background:linear-gradient(135deg,#f5e7c9,#e8d5ad);border-radius:5px;box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:right;line-height:2}
+.letter h3{text-align:center;font:30px Georgia,serif;color:#5a4260;margin:0 0 15px;direction:ltr}
+.footer{position:relative;z-index:2;color:#9e99bb;font-size:10px;margin-top:25px;direction:ltr}
+@media(max-width:480px){.moon{width:54px;height:54px}.portal-wrap{transform:scale(.9);margin-bottom:8px}.subtitle{font-size:14px}.letter{padding:24px 18px}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="moon"></div><div class="horizon"></div>
+  <section id="welcome" class="content">
+    <div class="eyebrow">A BIRTHDAY JOURNEY · DECEMBER 17</div>
+    <h1>HANEN</h1>
+    <p class="subtitle">A little world made just for you.<br>Some memories deserve a universe of their own.</p>
+    <div class="portal-wrap"><div class="portal"><span class="portal-label">STEP INSIDE</span></div></div>
+    <button id="enter">ادخلي عالمك</button>
+    <div class="hint">اضغطي لبدء الرحلة</div>
+  </section>
+
+  <section id="movie" class="panel hidden">
+    <div class="eyebrow">CHAPTER ONE · OUR STORY</div>
+    <h2>The Story Isn't Over</h2>
+    <p>خدي لحظة... الحكاية دي معمولة مخصوص عشانك.</p>
+    <div class="video-frame"><div id="player"></div></div>
+    <p id="videoHint">اضغطي تشغيل، وخلي الحكاية تاخدك معاها.</p>
+    <button id="letterButton" class="hidden">افتحي رسالتك الأخيرة ✨</button>
+  </section>
+
+  <section id="finalLetter" class="panel hidden">
+    <div class="eyebrow">THE LAST CHAPTER · A LETTER FOR YOU</div>
+    <h2>One More Thing...</h2>
+    <div class="letter">
+      <h3>Happy Birthday ❤️</h3>
+      <p>يوم ميلادكِ خاص جدًا بالنسبالي...</p>
+      <p>هنا هنكتب رسالتك كاملة، بكلماتك وذكرياتكم، وتظهر كأنها مكتوبة مخصوص ليها.</p>
+      <p style="text-align:center;margin-top:24px">With all the memories, and all the chapters still to come.</p>
+    </div>
+    <div class="footer">MADE WITH LOVE · HANEN'S LITTLE UNIVERSE</div>
+  </section>
+</main>
+<script>
+const enterBtn=document.getElementById('enter');
+const welcome=document.getElementById('welcome');
+const movie=document.getElementById('movie');
+const finalLetter=document.getElementById('finalLetter');
+const letterButton=document.getElementById('letterButton');
+let player;
+enterBtn.addEventListener('click',()=>{
+  welcome.classList.add('hidden');
+  movie.classList.remove('hidden');
+  // Let the visitor start playback using the embedded player's own controls.
+});
+letterButton.addEventListener('click',()=>{
+  movie.classList.add('hidden');
+  finalLetter.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('player',{
+    videoId:'MDvtJcMZBfg',
+    host:'https://www.youtube-nocookie.com',
+    playerVars:{playsinline:1,rel:0,modestbranding:1,fs:1,iv_load_policy:3},
+    events:{
+      onReady:(event)=>{
+        const frame=event.target.getIframe();
+        frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen','');
+        frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      },
+      onStateChange:(event)=>{
+        if(event.data===YT.PlayerState.ENDED){
+          document.getElementById('videoHint').textContent='الحكاية خلصت... لكن لسه فيه كلام ليكي.';
+          letterButton.classList.remove('hidden');
+        }
+      }
+    }
+  });
+}
+const tag=document.createElement('script');
+tag.src='https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+</script>
+</body>
+</html>
