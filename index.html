@@ -1,124 +1,164 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b20">
-<title>HANEN — A World of Our Memories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10132c">
+<title>Happy Birthday, Hanony ♡</title>
 <style>
-:root{--gold:#f4d99b;--lav:#d9c8ff;--ink:#090b20}
+:root{--night:#10132c;--violet:#9b7bdb;--lav:#e7d8ff;--wine:#7d2948;--gold:#f5d99b}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:Tahoma,Arial,sans-serif}
+html,body{margin:0;min-height:100%;background:var(--night);color:#fff;font-family:Georgia,"Times New Roman",serif}
 body{overflow-x:hidden}
-.scene{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px 18px;background:
-radial-gradient(ellipse at 50% 78%,rgba(101,75,167,.34),transparent 42%),
-radial-gradient(ellipse at 15% 20%,rgba(54,76,145,.3),transparent 38%),
-linear-gradient(180deg,#080b20 0%,#151735 55%,#261d45 100%)}
-.scene:before,.scene:after{content:"";position:absolute;inset:0;pointer-events:none}
-.scene:before{background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 72% 13%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 38%,#f7dfae 50%,transparent 60%),radial-gradient(1px 1px at 32% 43%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 61% 63%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 20% 75%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 93% 82%,#fff 50%,transparent 60%);background-size:370px 300px;opacity:.8;animation:twinkle 5s ease-in-out infinite alternate}
-.scene:after{background:linear-gradient(0deg,rgba(7,8,25,.72),transparent 34%,transparent 70%,rgba(7,8,25,.18))}
-@keyframes twinkle{from{opacity:.45;transform:translateY(0)}to{opacity:1;transform:translateY(-7px)}}
-.moon{position:absolute;top:9%;left:12%;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8df,#e8d8ff 52%,#a9a2d9 100%);box-shadow:0 0 38px rgba(224,211,255,.35),0 0 100px rgba(173,159,255,.15)}
-.horizon{position:absolute;bottom:-8%;left:-15%;width:130%;height:36%;background:radial-gradient(ellipse at 50% 0%,rgba(119,103,172,.32),transparent 68%);border-radius:50%;filter:blur(8px)}
-.content{position:relative;z-index:2;width:min(680px,100%);text-align:center}
-.eyebrow{letter-spacing:.34em;color:#d8c8f2;font-size:11px;text-transform:uppercase;margin-bottom:18px;direction:ltr}
-h1{font-family:Georgia,serif;font-size:clamp(38px,9vw,76px);font-weight:400;letter-spacing:.04em;margin:0;color:#fff5df;text-shadow:0 0 28px rgba(235,211,255,.26);direction:ltr}
-.subtitle{font-size:15px;line-height:1.9;color:#d8d3ec;margin:14px auto 30px;max-width:440px}
-.portal-wrap{position:relative;width:190px;height:240px;margin:0 auto 25px;display:grid;place-items:center}
-.portal{position:relative;width:142px;height:190px;border-radius:50% 50% 46% 46%;border:2px solid rgba(245,220,164,.9);background:radial-gradient(ellipse at 50% 55%,rgba(199,179,255,.42),rgba(76,63,137,.24) 45%,rgba(10,12,34,.8) 72%);box-shadow:0 0 18px #c8b6ff,0 0 45px rgba(170,143,255,.72),inset 0 0 35px rgba(219,198,255,.42);animation:portalPulse 3s ease-in-out infinite;transform:perspective(500px) rotateY(-7deg)}
-.portal:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,241,204,.65);border-radius:50% 50% 46% 46%;box-shadow:inset 0 0 24px rgba(220,203,255,.45)}
-.portal:after{content:"";position:absolute;inset:24px 18px 16px;border-radius:50%;background:linear-gradient(145deg,rgba(230,218,255,.45),rgba(101,82,166,.12) 50%,rgba(245,217,155,.22));filter:blur(5px)}
-@keyframes portalPulse{0%,100%{filter:brightness(.9);box-shadow:0 0 14px #c8b6ff,0 0 36px rgba(170,143,255,.5),inset 0 0 28px rgba(219,198,255,.35)}50%{filter:brightness(1.2);box-shadow:0 0 24px #e4d3ff,0 0 70px rgba(170,143,255,.9),inset 0 0 40px rgba(219,198,255,.55)}}
-.portal-label{position:absolute;z-index:2;bottom:17px;color:#fff4d8;font:11px Georgia,serif;letter-spacing:.2em;direction:ltr}
-button{border:1px solid rgba(246,222,174,.78);background:linear-gradient(135deg,rgba(235,214,173,.2),rgba(185,160,237,.16));color:#fff5df;padding:14px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 24px rgba(211,188,255,.18);transition:.25s}
-button:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(211,188,255,.38)}
-.hint{font-size:11px;color:#aaa5c7;margin-top:17px}
-.hidden{display:none!important}
-.panel{position:relative;z-index:2;width:min(900px,100%);text-align:center}
-.panel h2{font:400 clamp(28px,6vw,44px) Georgia,serif;color:#fff2d6;direction:ltr;margin:0 0 12px}
-.panel p{color:#d8d3ec;line-height:1.8}
-.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#050611;border:1px solid rgba(230,211,255,.35);border-radius:18px;overflow:hidden;box-shadow:0 18px 70px rgba(0,0,0,.4);margin:22px 0}
-#player{position:absolute;inset:0;width:100%;height:100%}
-.letter{max-width:650px;margin:20px auto 0;padding:30px 24px;color:#382d3e;background:linear-gradient(135deg,#f5e7c9,#e8d5ad);border-radius:5px;box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:right;line-height:2}
-.letter h3{text-align:center;font:30px Georgia,serif;color:#5a4260;margin:0 0 15px;direction:ltr}
-.footer{position:relative;z-index:2;color:#9e99bb;font-size:10px;margin-top:25px;direction:ltr}
-@media(max-width:480px){.moon{width:54px;height:54px}.portal-wrap{transform:scale(.9);margin-bottom:8px}.subtitle{font-size:14px}.letter{padding:24px 18px}}
+button{font:inherit}
+.screen{min-height:100svh;display:none;position:relative;overflow:hidden;padding:26px 18px}
+.screen.active{display:flex}
+#home{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 72%,#40336d 0%,#222044 38%,#10132c 78%)}
+#home:before,#home:after{content:"";position:absolute;inset:0;pointer-events:none}
+#home:before{background-image:radial-gradient(2px 2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 14%,#fff 60%,transparent),radial-gradient(2px 2px at 84% 42%,#fff 60%,transparent),radial-gradient(1px 1px at 24% 66%,#fff 60%,transparent),radial-gradient(1px 1px at 65% 82%,#fff 60%,transparent),radial-gradient(2px 2px at 43% 28%,#fff 60%,transparent);background-size:100% 100%;opacity:.8}
+#home:after{background:linear-gradient(180deg,transparent 55%,rgba(9,10,28,.48))}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 30% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 72% 32%,#fff 50%,transparent),radial-gradient(1px 1px at 18% 78%,#fff 50%,transparent);animation:twinkle 3.8s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:translateY(-5px)}}
+.home-inner{position:relative;z-index:2;width:min(100%,520px);padding:20px 8px}
+.eyebrow{font:600 10px/1.8 Arial,sans-serif;letter-spacing:3px;color:#d7c6fa;text-transform:uppercase}
+h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight:500;letter-spacing:-1.5px;text-shadow:0 0 28px #b59bff66}
+.hanony{display:block;color:#f0d7ff;font-size:clamp(44px,12vw,72px);font-style:italic;text-shadow:0 0 25px #d7a7ff88}
+.subtitle{font:14px/1.8 Arial,sans-serif;color:#d6d0eb;margin:20px auto 28px;max-width:290px}
+.date{font:11px Arial,sans-serif;letter-spacing:2px;color:#f3dcae;margin:0 auto 24px}
+.portal-wrap{height:180px;display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.portal{width:116px;height:166px;border:1px solid #e6cfffaa;border-radius:60% 60% 48% 48%;position:relative;box-shadow:0 0 18px #b99aff99,inset 0 0 22px #b99aff55;animation:glow 3s ease-in-out infinite}
+.portal:before{content:"";position:absolute;inset:10px;border:1px solid #e6cfff66;border-radius:inherit}
+.portal:after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30px;color:#fff0c9;text-shadow:0 0 20px white}
+@keyframes glow{50%{box-shadow:0 0 34px #c5aaffcc,inset 0 0 34px #b99aff99;transform:scale(1.025)}}
+.primary{border:1px solid #e6d2ff99;color:#fff;background:linear-gradient(135deg,#7657a8,#503d7d);border-radius:999px;padding:14px 27px;box-shadow:0 8px 28px #09091d77;cursor:pointer}
+.primary:active{transform:scale(.98)}
+.hint{font:11px Arial,sans-serif;color:#bdb4d6;margin-top:15px}
+#film{background:radial-gradient(ellipse at 50% 0%,#29244b,#10132c 70%);align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:16px}
+.section-title{font-size:clamp(28px,7vw,40px);font-weight:500;margin:0;color:#f1e7ff}
+.section-sub{font:13px Arial,sans-serif;color:#c9c1dc;margin:0}
+.video-shell{width:min(100%,760px);aspect-ratio:16/9;background:#080914;border:1px solid #bda4e955;border-radius:16px;overflow:hidden;box-shadow:0 15px 55px #050511aa}
+#player{width:100%;height:100%}
+#filmEnd{display:none;flex-direction:column;align-items:center;gap:14px;margin-top:4px}
+#letter{align-items:flex-start;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#51406a,#17152d 72%);padding:42px 18px 60px;overflow-y:auto;overscroll-behavior:contain}
+.letter-scene{width:min(100%,760px);text-align:center;margin:auto}
+.letter-kicker{font:11px Arial,sans-serif;letter-spacing:2px;color:#e8d3ac;margin-bottom:18px}
+.envelope{width:100%;max-width:480px;margin:0 auto 18px;filter:drop-shadow(0 20px 24px #08081799)}
+.paper{position:relative;background:linear-gradient(135deg,#f6edda,#e8d9bb);color:#503b32;padding:42px 25px 36px;border-radius:3px;box-shadow:0 14px 45px #09081788;min-height:360px;transform:rotate(-.15deg);border:1px solid #d5c29d}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #b99f77aa;pointer-events:none}
+.paper:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#8d775c 6px,transparent 7px)}
+.seal{position:absolute;top:-23px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b95a70,#76233e 70%);color:#ffe5df;font-size:24px;box-shadow:0 5px 12px #2b1225aa;border:2px solid #d99aa4}
+.paper-title{font-size:27px;font-style:italic;margin:8px 0 18px;color:#76503e}
+.paper-copy{font:16px/2.05 Tahoma,Arial,sans-serif;color:#5d4a3e;margin:0 auto;max-width:650px;direction:rtl;text-align:right;position:relative;z-index:1}.paper-copy p{margin:0 0 1.25em}.paper-copy p:last-child{text-align:center;font-weight:600;color:#7a4051;margin-top:2em}
+.signature{font-style:italic;font-size:20px;color:#7a4051;margin-top:25px}
+.vernacular-toggle{display:block;margin:26px auto 0;padding:12px 24px;border:1px solid #9b6b73;border-radius:999px;background:linear-gradient(135deg,#8b354d,#65263d);color:#fff7ec;font:600 16px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 5px 14px #6c344333;position:relative;z-index:2}
+.vernacular-toggle:active{transform:scale(.98)}
+#colloquialCopy{display:none}
+#colloquialCopy p{margin:0 0 1.35em}
+.small-note{font:11px Arial,sans-serif;color:#d8cce9;margin-top:16px}
+@media(min-width:700px){.screen{padding:42px}.portal-wrap{height:190px}.paper{padding:52px 58px 44px;min-height:410px}.paper-copy{font-size:17px}}
 </style>
 </head>
 <body>
-<main class="scene">
-  <div class="moon"></div><div class="horizon"></div>
-  <section id="welcome" class="content">
-    <div class="eyebrow">A BIRTHDAY JOURNEY · DECEMBER 17</div>
-    <h1>HANEN</h1>
-    <p class="subtitle">A little world made just for you.<br>Some memories deserve a universe of their own.</p>
-    <div class="portal-wrap"><div class="portal"><span class="portal-label">STEP INSIDE</span></div></div>
-    <button id="enter">ادخلي عالمك</button>
-    <div class="hint">اضغطي لبدء الرحلة</div>
-  </section>
+<section id="home" class="screen active">
+ <div class="stars"></div>
+ <div class="home-inner">
+  <div class="eyebrow">A SPECIAL WORLD FOR SOMEONE SPECIAL</div>
+  <h1>Happy Birthday</h1>
+  <span class="hanony">Hanony ♡</span>
+  <p class="subtitle">Your own little universe is waiting...</p>
+  <div class="date">17 · DECEMBER</div>
+  <div class="portal-wrap"><div class="portal"></div></div>
+  <button class="primary" onclick="showScreen('film')">Enter Your World ✦</button>
+  <div class="hint">A little world made just for you</div>
+ </div>
+</section>
 
-  <section id="movie" class="panel hidden">
-    <div class="eyebrow">CHAPTER ONE · OUR STORY</div>
-    <h2>The Story Isn't Over</h2>
-    <p>خدي لحظة... الحكاية دي معمولة مخصوص عشانك.</p>
-    <div class="video-frame"><div id="player"></div></div>
-    <p id="videoHint">اضغطي تشغيل، وخلي الحكاية تاخدك معاها.</p>
-    <button id="letterButton" class="hidden">افتحي رسالتك الأخيرة ✨</button>
-  </section>
+<section id="film" class="screen">
+ <div class="eyebrow">HANEN — A WORLD OF OUR MEMORIES</div>
+ <h2 class="section-title">The Story Isn't Over</h2>
+ <p class="section-sub">Some memories deserve to live forever.</p>
+ <div class="video-shell"><div id="player"></div></div>
+ <div id="filmEnd">
+  <p class="section-sub">And now, there's one more thing I want you to read...</p>
+  <button class="primary" onclick="showScreen('letter')">Open Your Letter ♡</button>
+ </div>
+</section>
 
-  <section id="finalLetter" class="panel hidden">
-    <div class="eyebrow">THE LAST CHAPTER · A LETTER FOR YOU</div>
-    <h2>One More Thing...</h2>
-    <div class="letter">
-      <h3>Happy Birthday ❤️</h3>
-      <p>يوم ميلادكِ خاص جدًا بالنسبالي...</p>
-      <p>هنا هنكتب رسالتك كاملة، بكلماتك وذكرياتكم، وتظهر كأنها مكتوبة مخصوص ليها.</p>
-      <p style="text-align:center;margin-top:24px">With all the memories, and all the chapters still to come.</p>
+<section id="letter" class="screen">
+ <div class="letter-scene">
+  <div class="letter-kicker">A LETTER, WRITTEN JUST FOR YOU</div>
+  <div class="envelope">
+   <div class="paper">
+    <div class="seal">♡</div>
+    <div class="paper-title">To My Hanon ♡</div>
+    <div class="paper-copy" id="formalCopy" lang="ar" dir="rtl"><p>يوم ميلادِك خاص جدا بالنسبالي. ❤️</p>
+<p>فقد أخبرتكِ يوماً بشيء كنت أحمله لكِ في قلبي منذ أن كنا طفلين، واليوم وقد أتممتِ عامِك العشرين، أجدني ما زلت أحمل ذلك الشيء ذاته، ولكن بقلب يعرف الآن جيدا ما الذي يعنيه وجودِك فيه</p>
+<p>عشرون عاما مرت من عمرِك، وما زلت اتعجب كيف استطاعت الأيام أن تأخذنا في كل هذه الطرق، ثم تترك في قلبي كل هذا اليقين بأنكِ الشخص الذي أريد أن أكمل معه الطريق</p>
+<p>فأنا اليوم أجد نفسي أمام مشاعر أكبر من أن أصفها، وأمام حكاية لا أعرف كيف أختصرها في كلمات لكنني أعرف جيدا كم أنا ممتن لكل ما عشناه</p>
+<p>لا أعرف معنى الانتماء، ولا أشعر به إلا معِك<br>أنتِ أنا، وأنا هنا حيث أنتمي..<br>أشعر في بعض الأحيان أننا توأم ملتصق، أعرفِك أكثر مما أعرف نفسي، أركض نحوك في تعاستي وأركض نحوك في فرحي لا أعرف معنى الأشياء إلا حين أراها بعينِك</p>
+<p>لا أعلم كيف استطعت أن أختزل العالم أجمع في شخصِك، وكيف أصبحت كل الأشياء لكِ ولأجلِك وكيف لشخص يعتقد الجميع أنه أبكم أن يتحول معك إلى راديو مزعج لا يمكن إيقافه... أعتقد أنكِ تشعرين بذلك الآن 😂</p>
+<p>حتى في لحظات البُعد، أستحضر إرثِك من داخلي، وأجدِك حاضرة في أدق تفاصيل يومي الأمر الذي قد يصيبني بالجنون أحياناً عند مرور أحد المارة، حين تذكرني تفصيلة عابرة بشيء يجمعنا.</p>
+<p>لا أعلم ماذا يعني أن يشبع الإنسان بإنسان، فيكتفي من النوم والطعام والشراب، ويكتفي من البشر كافة، ولا يريد سوى ان يبقى سواه</p>
+<p>ثلاثة أيام لا يجد فيها أشهى الطعام مكاناً في جوفه، ولا لحديث مئات البشر في عمله سبيلاً إلى قلبه ينفرد بكِ في خياله، ويحكي لكِ عن لحظات الصمت التي جمعته بك</p>
+<p>أعتقد أن هذا هو سحرِك الذي لا أفهمه، والذي يشبه قصتنا التي لا تصدق</p>
+<p>ففي قلب هذا العالم كله، استقررت بك، وأصبحت أرى فيكي وحدِك الاتجاه والغاية ،للمرة الأولى أعرف معنى أن يكون المرء مكتملا بكائن آخر، ومنغمساً في تفاصيله إلى حد الإكتفاء التام</p>
+<p>لو تعلمين كم من الأشياء تعجز الكلمات عن وصفها، وكم من المشاعر يسكنها الصمت، وكم مرة تمنيت لو أن المسافات تطوى فأكون بقربك، لا تحكمنا الأيام ولا يحول بيننا إنتظار</p>
+<p>ولعلكِ لا تعلمين كم كنتي وما زلت سبباً في أن أواصل السعي، وكم من مرة كنتي فيها القوة التي تدفعني إلى الأمام حين يثقل علي الطريق، وجودك في حياتي يذكرني دائما بأن علي أن أحاول وأن أكون أفضل وأن أواصل السعي</p>
+<p>فإن كان لي من هذه الرحلة ما أعتز به، فجزء كبير منه يعود إليكي لأنك كنت دون أن تدري، يداً تدفعني نحو الأمام، ونورا أستدل به حين تشتد عتمة الطريق</p>
+<p>أرجو من الله أن تتوج مساعينا بلقاء طال انتظاره، وأن يأتي يوم ينكسر فيه هذا الصمت، فنسترد حديثنا، ونحكي عن كل ما أخفته الأيام في صدورنا، وكأن المسافات لم تكن</p>
+<p>وأريدك أن تعلمي أنني أقدرِك، وأقدر كل ما بذلتِه من أجلي ليس فقط فيما صنعتِه من أجل يوم ميلادي، وما حملته رسالتِك والسنوات التي تشاركناها معاً من دفءٍ وصدقٍ وإبداع، بل أقدر فيكِ شيئاً أعمق من ذلك بكثير.</p>
+<p>أُقدر قدرتِك على التماسك رغم ما يثقل القلب، وعلى احتمال البُعد وما يرافقه من صمت واشتياق، وأُقدر محاولاتِك الدائمة لأن نكون على صواب، وأن تختاري ما ترينه خيرًا، حتى حين يكون ذلك شاقاً على قلبِك، وحتى حين تتعارض رغباتِك مع ما تمليه عليكِ قناعاتِك</p>
+<p>أعلم أن الأمر ليس هيناً، وأن وراء هذا التماسك قلباً يشعر ويتألم ويشتاق، وربما يخوض صراعات لا يعلم عنها أحد</p>
+<p>شكرا لأنكِ، رغم كل شيء ما زلتِ تمنحيني من مشاعرِك ما يجعلني أشعر أنني لم أكن يوماً عابراً في قلبِك ❤️</p>
+<p>أدعو الله أن يكون عامِك الجديد بداية لكل ما تمنيتي ، وأن يكتب لكِ من الخير ما يفوق أحلامِك، وأن تلقى روحِك السلام والسكينة، وأن تبقى ابتسامتِك كما عاهدتها دائماً</p>
+<p>و أتمنى أن تكون هذه السنة مليئة بالأشياء التي تشبهك، وأن تجدي فيها من الفرح ما يليق بقلبِك، ومن الطمأنينة ما يريح روحِك، وأن تظلي دائماً قادرة على رؤية الجمال في الأشياء الصغيرة التي تحبينها،،<br>وأن يأتي يوماً أكون فيه شاهداً على كل فرح تمنيته لكِ من بعيد، وأن أشاركك تفاصيل الحياة التي طالما تخيلتها معِك، وأن نصنع معاً ذكريات أجمل من كل ما مضى، وحتى يحين ذلك اليوم، ستظلين أمنية لا تشبه سواها، ودعاء لا يغيب</p>
+<p>كل عام وأنتِ أقرب إلى قلبي مما لا تستطيع المسافات أن تبعدك. ❤️</p>
+<p>⁦♡⁩ كل سنة وانتِ اوسم وسيمة ⁦⁦♡⁩</p></div>
+    <div class="paper-copy" id="colloquialCopy" lang="ar" dir="rtl">
+     <p>أنا بكره كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
+     <p>قبل ما تطلبي مني إني أتمنى حاجة في عيد ميلادي، كنت اتمنيت إني أقدر أتخطى كل عائق ملوش لازمة ولا فايدة، لكنه مفروض في سكتنا.</p>
+     <p>واتمنيت نكون مع بعض، لأن دي مش مجرد أمنية بالنسبالي، دي الـ Milestone الأهم في رحلتي، واللي كل اللي بسعى له في حياتي هو إني في يوم أحققها. ❤️</p>
     </div>
-    <div class="footer">MADE WITH LOVE · HANEN'S LITTLE UNIVERSE</div>
-  </section>
-</main>
+    <button class="vernacular-toggle" id="vernacularToggle" type="button" onclick="toggleLetterLanguage()">انقر للعامية</button>
+    <div class="signature">With love, always ♡</div>
+   </div>
+  </div>
+  <div class="small-note">This story is still being written...</div>
+ </div>
+</section>
+
 <script>
-const enterBtn=document.getElementById('enter');
-const welcome=document.getElementById('welcome');
-const movie=document.getElementById('movie');
-const finalLetter=document.getElementById('finalLetter');
-const letterButton=document.getElementById('letterButton');
-let player;
-enterBtn.addEventListener('click',()=>{
-  welcome.classList.add('hidden');
-  movie.classList.remove('hidden');
-  // Let the visitor start playback using the embedded player's own controls.
-});
-letterButton.addEventListener('click',()=>{
-  movie.classList.add('hidden');
-  finalLetter.classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
-});
-function onYouTubeIframeAPIReady(){
-  player=new YT.Player('player',{
-    videoId:'MDvtJcMZBfg',
-    host:'https://www.youtube-nocookie.com',
-    playerVars:{playsinline:1,rel:0,modestbranding:1,fs:1,iv_load_policy:3},
-    events:{
-      onReady:(event)=>{
-        const frame=event.target.getIframe();
-        frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-        frame.setAttribute('allowfullscreen','');
-        frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-      },
-      onStateChange:(event)=>{
-        if(event.data===YT.PlayerState.ENDED){
-          document.getElementById('videoHint').textContent='الحكاية خلصت... لكن لسه فيه كلام ليكي.';
-          letterButton.classList.remove('hidden');
-        }
-      }
-    }
-  });
+let player, apiReady=false, endShown=false;
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='film' && player && typeof player.playVideo==='function'){ player.playVideo(); }
 }
-const tag=document.createElement('script');
-tag.src='https://www.youtube.com/iframe_api';
-document.head.appendChild(tag);
+function toggleLetterLanguage(){
+ const formal=document.getElementById('formalCopy');
+ const colloquial=document.getElementById('colloquialCopy');
+ const button=document.getElementById('vernacularToggle');
+ const showingColloquial=colloquial.style.display==='block';
+ formal.style.display=showingColloquial?'block':'none';
+ colloquial.style.display=showingColloquial?'none':'block';
+ button.textContent=showingColloquial?'انقر للعامية':'العودة للرسالة الأولى';
+ document.getElementById('letter').scrollTo({top:0,behavior:'smooth'});
+}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{
+  videoId:'MDvtJcMZBfg',
+  playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},
+  events:{onStateChange:function(e){
+   if(e.data===YT.PlayerState.ENDED){
+    document.getElementById('filmEnd').style.display='flex';
+   }
+  }}
+ });
+}
+(function(){
+ const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+ const first=document.getElementsByTagName('script')[0];first.parentNode.insertBefore(tag,first);
+})();
 </script>
 </body>
 </html>
