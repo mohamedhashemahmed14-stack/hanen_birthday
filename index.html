@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10132c">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#10132c" name="theme-color"/>
 <title>Happy Birthday, Hanony ♡</title>
 <style>
 :root{--night:#10132c;--violet:#9b7bdb;--lav:#e7d8ff;--wine:#7d2948;--gold:#f5d99b}
@@ -56,77 +58,100 @@ h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight
 #colloquialCopy p{margin:0 0 1.35em}
 .small-note{font:11px Arial,sans-serif;color:#d8cce9;margin-top:16px}
 @media(min-width:700px){.screen{padding:42px}.portal-wrap{height:190px}.paper{padding:52px 58px 44px;min-height:410px}.paper-copy{font-size:17px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+#letter{display:block;min-height:100svh;height:auto;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;padding:34px 14px 54px;}
+#letter.active{display:block}
+.letter-scene{width:min(100%,760px);margin:0 auto;text-align:center}
+.letter-kicker{font:600 10px/1.8 Arial,sans-serif;letter-spacing:2.5px;color:#f0d9a9;margin:0 0 25px}
+.envelope{max-width:620px;margin:0 auto 20px;filter:drop-shadow(0 24px 35px #080817aa)}
+.paper{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#fff9e9 0%,#f4e8ce 52%,#e8d7b6 100%);padding:48px clamp(20px,5vw,54px) 38px;border:1px solid #c6a66f;border-radius:4px;box-shadow:inset 0 0 0 7px #f8efd9,inset 0 0 0 8px #c9ad7c,0 16px 45px #08081766;transform:none;}
+.paper:before{inset:15px;border:1px solid #b99a68;opacity:.65}
+.paper:after{opacity:.055;background:repeating-linear-gradient(0deg,transparent 0 6px,#8d775c 7px,transparent 8px)}
+.seal{top:-19px;width:58px;height:58px;background:radial-gradient(circle at 35% 28%,#c56b7d,#842b49 72%);border:2px solid #e3b7a8;box-shadow:0 5px 13px #421b2b55;font-family:Georgia,serif}
+.paper-title{font:700 clamp(30px,7vw,42px)/1.4 'Aref Ruqaa',serif;color:#792e48;margin:12px 0 30px;position:relative;z-index:1}
+.paper-copy{font:400 clamp(18px,4.2vw,21px)/2.05 'Amiri','Noto Naskh Arabic',serif;color:#49382f;max-width:610px;}
+.paper-copy p{margin:0 0 1.35em;text-align:justify;text-align-last:right}
+.paper-copy p:last-child{text-align:center;text-align-last:center;font-weight:700;color:#792e48;margin-top:1.8em}
+.chapter{position:relative;z-index:1;margin:30px 0 34px;padding-top:21px;border-top:1px solid #c9ad7c}
+.chapter-heading{font:700 clamp(23px,5.5vw,29px)/1.5 'Aref Ruqaa',serif;color:#853a51;margin:0 0 19px;text-align:center}
+.chapter-number{display:block;font:10px Arial,sans-serif;letter-spacing:3px;color:#a88b61;margin-bottom:5px;direction:ltr}
+#colloquialCopy{display:none}
+#colloquialCopy p{margin:0 0 1.5em;text-align:justify}
+.vernacular-toggle,.back-film{display:block;margin:25px auto 0;padding:13px 25px;border:1px solid #b18b68;border-radius:999px;background:linear-gradient(135deg,#913d57,#69283f);color:#fff8eb;font:600 16px 'Noto Naskh Arabic',Tahoma,serif;cursor:pointer;box-shadow:0 7px 18px #6c344333;position:relative;z-index:2;touch-action:manipulation}
+.back-film{margin-top:15px;background:linear-gradient(135deg,#a98243,#76552c);font:600 14px Georgia,serif;letter-spacing:.3px}
+.vernacular-toggle:active,.back-film:active{transform:scale(.98)}
+.signature{display:none!important}
+.small-note{display:none}
+@media(max-width:480px){#letter{padding:26px 10px 42px}.paper{padding:46px 22px 30px}.chapter{margin:26px 0 30px}.paper-copy{line-height:2}}
 </style>
 </head>
 <body>
-<section id="home" class="screen active">
- <div class="stars"></div>
- <div class="home-inner">
-  <div class="eyebrow">A SPECIAL WORLD FOR SOMEONE SPECIAL</div>
-  <h1>Happy Birthday</h1>
-  <span class="hanony">Hanony ♡</span>
-  <p class="subtitle">Your own little universe is waiting...</p>
-  <div class="date">17 · DECEMBER</div>
-  <div class="portal-wrap"><div class="portal"></div></div>
-  <button class="primary" onclick="showScreen('film')">Enter Your World ✦</button>
-  <div class="hint">A little world made just for you</div>
- </div>
+<section class="screen active" id="home">
+<div class="stars"></div>
+<div class="home-inner">
+<div class="eyebrow">A SPECIAL WORLD FOR SOMEONE SPECIAL</div>
+<h1>Happy Birthday</h1>
+<span class="hanony">Hanony ♡</span>
+<p class="subtitle">Your own little universe is waiting...</p>
+<div class="date">17 · DECEMBER</div>
+<div class="portal-wrap"><div class="portal"></div></div>
+<button class="primary" onclick="showScreen('film')">Enter Your World ✦</button>
+<div class="hint">A little world made just for you</div>
+</div>
 </section>
-
-<section id="film" class="screen">
- <div class="eyebrow">HANEN — A WORLD OF OUR MEMORIES</div>
- <h2 class="section-title">The Story Isn't Over</h2>
- <p class="section-sub">Some memories deserve to live forever.</p>
- <div class="video-shell"><div id="player"></div></div>
- <div id="filmEnd">
-  <p class="section-sub">And now, there's one more thing I want you to read...</p>
-  <button class="primary" onclick="showScreen('letter')">Open Your Letter ♡</button>
- </div>
+<section class="screen" id="film">
+<div class="eyebrow">HANEN — A WORLD OF OUR MEMORIES</div>
+<h2 class="section-title">The Story Isn't Over</h2>
+<p class="section-sub">Some memories deserve to live forever.</p>
+<div class="video-shell"><div id="player"></div></div>
+<div id="filmEnd">
+<p class="section-sub">And now, there's one more thing I want you to read...</p>
+<button class="primary" onclick="showScreen('letter')">Open Your Letter ♡</button>
+</div>
 </section>
+<section class="screen" id="letter">
+<div class="letter-scene">
+<div class="letter-kicker">A LETTER, WRITTEN JUST FOR YOU</div>
+<div class="envelope">
+<div class="paper">
+<div class="seal">♡</div>
+<div class="paper-title">To My Hanon ♡</div>
+<div class="paper-copy" dir="rtl" id="formalCopy" lang="ar">
 
-<section id="letter" class="screen">
- <div class="letter-scene">
-  <div class="letter-kicker">A LETTER, WRITTEN JUST FOR YOU</div>
-  <div class="envelope">
-   <div class="paper">
-    <div class="seal">♡</div>
-    <div class="paper-title">To My Hanon ♡</div>
-    <div class="paper-copy" id="formalCopy" lang="ar" dir="rtl"><p>يوم ميلادِك خاص جدا بالنسبالي. ❤️</p>
-<p>فقد أخبرتكِ يوماً بشيء كنت أحمله لكِ في قلبي منذ أن كنا طفلين، واليوم وقد أتممتِ عامِك العشرين، أجدني ما زلت أحمل ذلك الشيء ذاته، ولكن بقلب يعرف الآن جيدا ما الذي يعنيه وجودِك فيه</p>
-<p>عشرون عاما مرت من عمرِك، وما زلت اتعجب كيف استطاعت الأيام أن تأخذنا في كل هذه الطرق، ثم تترك في قلبي كل هذا اليقين بأنكِ الشخص الذي أريد أن أكمل معه الطريق</p>
-<p>فأنا اليوم أجد نفسي أمام مشاعر أكبر من أن أصفها، وأمام حكاية لا أعرف كيف أختصرها في كلمات لكنني أعرف جيدا كم أنا ممتن لكل ما عشناه</p>
-<p>لا أعرف معنى الانتماء، ولا أشعر به إلا معِك<br>أنتِ أنا، وأنا هنا حيث أنتمي..<br>أشعر في بعض الأحيان أننا توأم ملتصق، أعرفِك أكثر مما أعرف نفسي، أركض نحوك في تعاستي وأركض نحوك في فرحي لا أعرف معنى الأشياء إلا حين أراها بعينِك</p>
-<p>لا أعلم كيف استطعت أن أختزل العالم أجمع في شخصِك، وكيف أصبحت كل الأشياء لكِ ولأجلِك وكيف لشخص يعتقد الجميع أنه أبكم أن يتحول معك إلى راديو مزعج لا يمكن إيقافه... أعتقد أنكِ تشعرين بذلك الآن 😂</p>
-<p>حتى في لحظات البُعد، أستحضر إرثِك من داخلي، وأجدِك حاضرة في أدق تفاصيل يومي الأمر الذي قد يصيبني بالجنون أحياناً عند مرور أحد المارة، حين تذكرني تفصيلة عابرة بشيء يجمعنا.</p>
-<p>لا أعلم ماذا يعني أن يشبع الإنسان بإنسان، فيكتفي من النوم والطعام والشراب، ويكتفي من البشر كافة، ولا يريد سوى ان يبقى سواه</p>
-<p>ثلاثة أيام لا يجد فيها أشهى الطعام مكاناً في جوفه، ولا لحديث مئات البشر في عمله سبيلاً إلى قلبه ينفرد بكِ في خياله، ويحكي لكِ عن لحظات الصمت التي جمعته بك</p>
-<p>أعتقد أن هذا هو سحرِك الذي لا أفهمه، والذي يشبه قصتنا التي لا تصدق</p>
-<p>ففي قلب هذا العالم كله، استقررت بك، وأصبحت أرى فيكي وحدِك الاتجاه والغاية ،للمرة الأولى أعرف معنى أن يكون المرء مكتملا بكائن آخر، ومنغمساً في تفاصيله إلى حد الإكتفاء التام</p>
-<p>لو تعلمين كم من الأشياء تعجز الكلمات عن وصفها، وكم من المشاعر يسكنها الصمت، وكم مرة تمنيت لو أن المسافات تطوى فأكون بقربك، لا تحكمنا الأيام ولا يحول بيننا إنتظار</p>
-<p>ولعلكِ لا تعلمين كم كنتي وما زلت سبباً في أن أواصل السعي، وكم من مرة كنتي فيها القوة التي تدفعني إلى الأمام حين يثقل علي الطريق، وجودك في حياتي يذكرني دائما بأن علي أن أحاول وأن أكون أفضل وأن أواصل السعي</p>
-<p>فإن كان لي من هذه الرحلة ما أعتز به، فجزء كبير منه يعود إليكي لأنك كنت دون أن تدري، يداً تدفعني نحو الأمام، ونورا أستدل به حين تشتد عتمة الطريق</p>
-<p>أرجو من الله أن تتوج مساعينا بلقاء طال انتظاره، وأن يأتي يوم ينكسر فيه هذا الصمت، فنسترد حديثنا، ونحكي عن كل ما أخفته الأيام في صدورنا، وكأن المسافات لم تكن</p>
-<p>وأريدك أن تعلمي أنني أقدرِك، وأقدر كل ما بذلتِه من أجلي ليس فقط فيما صنعتِه من أجل يوم ميلادي، وما حملته رسالتِك والسنوات التي تشاركناها معاً من دفءٍ وصدقٍ وإبداع، بل أقدر فيكِ شيئاً أعمق من ذلك بكثير.</p>
-<p>أُقدر قدرتِك على التماسك رغم ما يثقل القلب، وعلى احتمال البُعد وما يرافقه من صمت واشتياق، وأُقدر محاولاتِك الدائمة لأن نكون على صواب، وأن تختاري ما ترينه خيرًا، حتى حين يكون ذلك شاقاً على قلبِك، وحتى حين تتعارض رغباتِك مع ما تمليه عليكِ قناعاتِك</p>
-<p>أعلم أن الأمر ليس هيناً، وأن وراء هذا التماسك قلباً يشعر ويتألم ويشتاق، وربما يخوض صراعات لا يعلم عنها أحد</p>
-<p>شكرا لأنكِ، رغم كل شيء ما زلتِ تمنحيني من مشاعرِك ما يجعلني أشعر أنني لم أكن يوماً عابراً في قلبِك ❤️</p>
-<p>أدعو الله أن يكون عامِك الجديد بداية لكل ما تمنيتي ، وأن يكتب لكِ من الخير ما يفوق أحلامِك، وأن تلقى روحِك السلام والسكينة، وأن تبقى ابتسامتِك كما عاهدتها دائماً</p>
-<p>و أتمنى أن تكون هذه السنة مليئة بالأشياء التي تشبهك، وأن تجدي فيها من الفرح ما يليق بقلبِك، ومن الطمأنينة ما يريح روحِك، وأن تظلي دائماً قادرة على رؤية الجمال في الأشياء الصغيرة التي تحبينها،،<br>وأن يأتي يوماً أكون فيه شاهداً على كل فرح تمنيته لكِ من بعيد، وأن أشاركك تفاصيل الحياة التي طالما تخيلتها معِك، وأن نصنع معاً ذكريات أجمل من كل ما مضى، وحتى يحين ذلك اليوم، ستظلين أمنية لا تشبه سواها، ودعاء لا يغيب</p>
-<p>كل عام وأنتِ أقرب إلى قلبي مما لا تستطيع المسافات أن تبعدك. ❤️</p>
-<p>⁦♡⁩ كل سنة وانتِ اوسم وسيمة ⁦⁦♡⁩</p></div>
-    <div class="paper-copy" id="colloquialCopy" lang="ar" dir="rtl">
-     <p>أنا بكره كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
-     <p>قبل ما تطلبي مني إني أتمنى حاجة في عيد ميلادي، كنت اتمنيت إني أقدر أتخطى كل عائق ملوش لازمة ولا فايدة، لكنه مفروض في سكتنا.</p>
-     <p>واتمنيت نكون مع بعض، لأن دي مش مجرد أمنية بالنسبالي، دي الـ Milestone الأهم في رحلتي، واللي كل اللي بسعى له في حياتي هو إني في يوم أحققها. ❤️</p>
-    </div>
-    <button class="vernacular-toggle" id="vernacularToggle" type="button" onclick="toggleLetterLanguage()">انقر للعامية</button>
-    <div class="signature">With love, always ♡</div>
-   </div>
-  </div>
-  <div class="small-note">This story is still being written...</div>
- </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">01 / THE BEGINNING</span>إلى حكايتنا الأولى</h3><p>يوم ميلادِك خاص جدا بالنسبالي. ❤️</p><p>فقد أخبرتكِ يوماً بشيء كنت أحمله لكِ في قلبي منذ أن كنا طفلين، واليوم وقد أتممتِ عامِك العشرين، أجدني ما زلت أحمل ذلك الشيء ذاته، ولكن بقلب يعرف الآن جيدا ما الذي يعنيه وجودِك فيه</p><p>عشرون عاما مرت من عمرِك، وما زلت اتعجب كيف استطاعت الأيام أن تأخذنا في كل هذه الطرق، ثم تترك في قلبي كل هذا اليقين بأنكِ الشخص الذي أريد أن أكمل معه الطريق</p><p>فأنا اليوم أجد نفسي أمام مشاعر أكبر من أن أصفها، وأمام حكاية لا أعرف كيف أختصرها في كلمات لكنني أعرف جيدا كم أنا ممتن لكل ما عشناه</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">02 / THE LITTLE THINGS</span>أشياء لا تشبه أحدًا</h3><p>لا أعرف معنى الانتماء، ولا أشعر به إلا معِك<br/>أنتِ أنا، وأنا هنا حيث أنتمي..<br/>أشعر في بعض الأحيان أننا توأم ملتصق، أعرفِك أكثر مما أعرف نفسي، أركض نحوك في تعاستي وأركض نحوك في فرحي لا أعرف معنى الأشياء إلا حين أراها بعينِك</p><p>لا أعلم كيف استطعت أن أختزل العالم أجمع في شخصِك، وكيف أصبحت كل الأشياء لكِ ولأجلِك وكيف لشخص يعتقد الجميع أنه أبكم أن يتحول معك إلى راديو مزعج لا يمكن إيقافه... أعتقد أنكِ تشعرين بذلك الآن 😂</p><p>حتى في لحظات البُعد، أستحضر إرثِك من داخلي، وأجدِك حاضرة في أدق تفاصيل يومي الأمر الذي قد يصيبني بالجنون أحياناً عند مرور أحد المارة، حين تذكرني تفصيلة عابرة بشيء يجمعنا.</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">03 / WHEN I MISS YOU</span>حين يصبح الغياب حاضرًا</h3><p>لا أعلم ماذا يعني أن يشبع الإنسان بإنسان، فيكتفي من النوم والطعام والشراب، ويكتفي من البشر كافة، ولا يريد سوى ان يبقى سواه</p><p>ثلاثة أيام لا يجد فيها أشهى الطعام مكاناً في جوفه، ولا لحديث مئات البشر في عمله سبيلاً إلى قلبه ينفرد بكِ في خياله، ويحكي لكِ عن لحظات الصمت التي جمعته بك</p><p>أعتقد أن هذا هو سحرِك الذي لا أفهمه، والذي يشبه قصتنا التي لا تصدق</p><p>ففي قلب هذا العالم كله، استقررت بك، وأصبحت أرى فيكي وحدِك الاتجاه والغاية ،للمرة الأولى أعرف معنى أن يكون المرء مكتملا بكائن آخر، ومنغمساً في تفاصيله إلى حد الإكتفاء التام</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">04 / WHAT WE STILL HOPE FOR</span>ما بين الأمنية والحقيقة</h3><p>لو تعلمين كم من الأشياء تعجز الكلمات عن وصفها، وكم من المشاعر يسكنها الصمت، وكم مرة تمنيت لو أن المسافات تطوى فأكون بقربك، لا تحكمنا الأيام ولا يحول بيننا إنتظار</p><p>ولعلكِ لا تعلمين كم كنتي وما زلت سبباً في أن أواصل السعي، وكم من مرة كنتي فيها القوة التي تدفعني إلى الأمام حين يثقل علي الطريق، وجودك في حياتي يذكرني دائما بأن علي أن أحاول وأن أكون أفضل وأن أواصل السعي</p><p>فإن كان لي من هذه الرحلة ما أعتز به، فجزء كبير منه يعود إليكي لأنك كنت دون أن تدري، يداً تدفعني نحو الأمام، ونورا أستدل به حين تشتد عتمة الطريق</p><p>أرجو من الله أن تتوج مساعينا بلقاء طال انتظاره، وأن يأتي يوم ينكسر فيه هذا الصمت، فنسترد حديثنا، ونحكي عن كل ما أخفته الأيام في صدورنا، وكأن المسافات لم تكن</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">05 / I AM PROUD OF YOU</span>فخورة بكِ دائمًا</h3><p>وأريدك أن تعلمي أنني أقدرِك، وأقدر كل ما بذلتِه من أجلي ليس فقط فيما صنعتِه من أجل يوم ميلادي، وما حملته رسالتِك والسنوات التي تشاركناها معاً من دفءٍ وصدقٍ وإبداع، بل أقدر فيكِ شيئاً أعمق من ذلك بكثير.</p><p>أُقدر قدرتِك على التماسك رغم ما يثقل القلب، وعلى احتمال البُعد وما يرافقه من صمت واشتياق، وأُقدر محاولاتِك الدائمة لأن نكون على صواب، وأن تختاري ما ترينه خيرًا، حتى حين يكون ذلك شاقاً على قلبِك، وحتى حين تتعارض رغباتِك مع ما تمليه عليكِ قناعاتِك</p><p>أعلم أن الأمر ليس هيناً، وأن وراء هذا التماسك قلباً يشعر ويتألم ويشتاق، وربما يخوض صراعات لا يعلم عنها أحد</p><p>شكرا لأنكِ، رغم كل شيء ما زلتِ تمنحيني من مشاعرِك ما يجعلني أشعر أنني لم أكن يوماً عابراً في قلبِك ❤️</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">06 / MY PRAYERS FOR YOU</span>دعوات لا تنتهي</h3><p>أدعو الله أن يكون عامِك الجديد بداية لكل ما تمنيتي ، وأن يكتب لكِ من الخير ما يفوق أحلامِك، وأن تلقى روحِك السلام والسكينة، وأن تبقى ابتسامتِك كما عاهدتها دائماً</p><p>و أتمنى أن تكون هذه السنة مليئة بالأشياء التي تشبهك، وأن تجدي فيها من الفرح ما يليق بقلبِك، ومن الطمأنينة ما يريح روحِك، وأن تظلي دائماً قادرة على رؤية الجمال في الأشياء الصغيرة التي تحبينها،،<br/>وأن يأتي يوماً أكون فيه شاهداً على كل فرح تمنيته لكِ من بعيد، وأن أشاركك تفاصيل الحياة التي طالما تخيلتها معِك، وأن نصنع معاً ذكريات أجمل من كل ما مضى، وحتى يحين ذلك اليوم، ستظلين أمنية لا تشبه سواها، ودعاء لا يغيب</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">07 / UNTIL WE CONTINUE</span>وإلى أن نكمل الحكاية...</h3><p>كل عام وأنتِ أقرب إلى قلبي مما لا تستطيع المسافات أن تبعدك. ❤️</p><p>⁦♡⁩ كل سنة وانتِ اوسم وسيمة ⁦⁦♡⁩</p></section></div>
+<div class="paper-copy" dir="rtl" id="colloquialCopy" lang="ar">
+<p>أنا بكره كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
+<p>قبل ما تطلبي مني إني أتمنى حاجة في عيد ميلادي، كنت اتمنيت إني أقدر أتخطى كل عائق ملوش لازمة ولا فايدة، لكنه مفروض في سكتنا.</p>
+<p>واتمنيت نكون مع بعض، لأن دي مش مجرد أمنية بالنسبالي، دي الـ Milestone الأهم في رحلتي، واللي كل اللي بسعى له في حياتي هو إني في يوم أحققها. ❤️</p>
+</div>
+<button class="vernacular-toggle" id="vernacularToggle" onclick="toggleLetterLanguage()" type="button">انقر للعامية</button><button class="back-film" onclick="returnToStory()" type="button">Back to Our Story</button>
+
+</div>
+</div>
+<div class="small-note">This story is still being written...</div>
+</div>
 </section>
-
 <script>
 let player, apiReady=false, endShown=false;
 function showScreen(id){
@@ -141,9 +166,18 @@ function toggleLetterLanguage(){
  const showingColloquial=colloquial.style.display==='block';
  formal.style.display=showingColloquial?'block':'none';
  colloquial.style.display=showingColloquial?'none':'block';
- button.textContent=showingColloquial?'انقر للعامية':'العودة للرسالة الأولى';
+ button.textContent=showingColloquial?'انقر للعامية':'انقر للفصحى';
  document.getElementById('letter').scrollTo({top:0,behavior:'smooth'});
 }
+
+function returnToStory(){
+ showScreen('film');
+ if(player && typeof player.seekTo==='function'){
+  player.seekTo(0,true);
+  player.playVideo();
+ }
+}
+
 function onYouTubeIframeAPIReady(){
  player=new YT.Player('player',{
   videoId:'MDvtJcMZBfg',
