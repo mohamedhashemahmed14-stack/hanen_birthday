@@ -1,4 +1,3 @@
-<!doctype html>
 <!DOCTYPE html>
 
 <html dir="ltr" lang="en">
@@ -84,10 +83,88 @@ h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight
 .signature{display:none!important}
 .small-note{display:none}
 @media(max-width:480px){#letter{padding:26px 10px 42px}.paper{padding:46px 22px 30px}.chapter{margin:26px 0 30px}.paper-copy{line-height:2}}
+
+/* ===== Storybook page turns & navigation polish (added) ===== */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@keyframes pageIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+.intro .home-inner{animation:pageIn 1.2s cubic-bezier(.22,.7,.25,1) .1s both}
+body.is-turning{pointer-events:none}
+.screen.is-leaving,.screen.is-entering{position:fixed;top:0;left:0;right:0;margin:0;overflow:hidden!important}
+#letter.is-entering{max-height:100vh}
+.screen.pg-top{z-index:3;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity}
+.screen.pg-under{z-index:1;will-change:transform}
+.screen.rise>*:not(.stars){animation:pageIn .6s cubic-bezier(.22,.7,.25,1) both;animation-delay:var(--d,.26s)}
+.screen.rise>.video-shell{animation-name:pageFade}
+body.rm .screen.rise>*{animation:none!important}
+.turn-fx{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none;overflow:hidden}
+.turn-fx i{position:absolute;display:block}
+.turn-ambient{top:0;left:0;right:0;bottom:0;opacity:0;background:linear-gradient(90deg,rgba(6,5,20,.7),rgba(6,5,20,.34) 55%,rgba(6,5,20,.12))}
+.turn-edge{top:-10%;bottom:-10%;left:0;width:min(36vw,230px);opacity:0;will-change:transform,opacity;background:linear-gradient(90deg,rgba(4,3,16,.6),rgba(4,3,16,.24) 38%,rgba(4,3,16,0))}
+.turn-gloss{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;pointer-events:none;opacity:0;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;background:linear-gradient(90deg,rgba(10,8,30,0) 0%,rgba(10,8,30,.28) 55%,rgba(10,8,30,.62) 100%);box-shadow:inset -3px 0 5px -2px rgba(255,236,190,.35)}
+.paper-copy{transition:opacity .3s ease}
+.reveal-on .chapter{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.7,.25,1)}
+.reveal-on .chapter.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ .stars,.portal{animation:none!important}
+ .intro .home-inner{animation:none!important}
+ .paper-copy{transition:none!important}
+ .reveal-on .chapter{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ===== Letter card refinement + strict screen isolation ===== */
+/* Keep the letter completely hidden unless its own screen is active.
+   This also prevents any part of it from appearing on the video screen. */
+#letter{
+ display:none;
+ min-height:100svh;
+ height:100svh;
+ width:100%;
+ align-items:center;
+ justify-content:center;
+ padding:24px 0;
+ overflow:hidden;
+ overscroll-behavior:none;
+}
+#letter.active{display:flex;}
+#letter.is-entering{max-height:none;}
+#letter .letter-scene{
+ width:min(86vw,760px);
+ max-height:calc(100svh - 48px);
+ margin:auto;
+}
+#letter .envelope{
+ width:100%;
+ max-width:none;
+ margin:0 auto;
+}
+#letter .paper{
+ width:100%;
+ max-height:calc(100svh - 48px);
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:#b99a68 transparent;
+ border-radius:10px;
+ padding:46px clamp(18px,4vw,48px) 34px;
+}
+@media(min-width:700px){
+ #letter .letter-scene{width:min(65vw,760px);}
+ #letter .paper{max-height:calc(100svh - 64px);padding:50px clamp(32px,4vw,58px) 42px;}
+}
+@media(max-width:480px){
+ #letter{padding:20px 0;}
+ #letter .letter-scene{width:86vw;max-height:calc(100svh - 40px);}
+ #letter .paper{max-height:calc(100svh - 40px);padding:44px 18px 28px;}
+ #letter .paper-title{font-size:30px;margin-bottom:22px;}
+ #letter .paper-copy{font-size:18px;line-height:1.9;}
+}
 </style>
 </head>
 <body>
-<section class="screen active" id="home">
+<section class="screen active intro" id="home">
 <div class="stars"></div>
 <div class="home-inner">
 <div class="eyebrow">A SPECIAL WORLD FOR SOMEONE SPECIAL</div>
@@ -106,13 +183,13 @@ h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight
 <p class="section-sub">Some memories deserve to live forever.</p>
 <div class="video-shell"><div id="player"></div></div>
 <div id="filmEnd">
-<p class="section-sub">And now, there's one more thing I want you to read...</p>
-<button class="primary" onclick="showScreen('letter')">Open Your Letter ♡</button>
+<p class="section-sub">But every story has a little something left to say...</p>
+<button class="primary" onclick="showScreen('letter')">Read a Little Note ♡</button>
 </div>
 </section>
 <section class="screen" id="letter">
 <div class="letter-scene">
-<div class="letter-kicker">A LETTER, WRITTEN JUST FOR YOU</div>
+<div class="letter-kicker">A LITTLE NOTE FOR YOU</div>
 <div class="envelope">
 <div class="paper">
 <div class="seal">♡</div>
@@ -153,40 +230,250 @@ h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight
 </div>
 </section>
 <script>
-let player, apiReady=false, endShown=false;
-function showScreen(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- if(id==='film' && player && typeof player.playVideo==='function'){ player.playVideo(); }
+let player, apiReady=false, endShown=false, wantPlay=false;
+
+/* ---------- Storybook navigation ----------
+   Screens form a book: home (0) -> film (1) -> letter (2).
+   Going forward turns the current page away; going back lays the previous page back down.
+   One transition runs at a time; extra taps are ignored until it has finished. */
+const SCREEN_ORDER=['home','film','letter'];
+const reduceQuery=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+const canAnimate=typeof Element!=='undefined' && typeof Element.prototype.animate==='function';
+let currentScreen='home', turning=false, queued=null, shownIndex=0, langBusy=false;
+
+try{history.replaceState({screen:'home',i:0},'');}catch(e){}
+
+function prefersReducedMotion(){return !!(reduceQuery && reduceQuery.matches);}
+function screenEl(id){return document.getElementById(id);}
+
+function playFilm(restart){
+ if(player && typeof player.playVideo==='function'){
+  try{
+   if(restart && typeof player.seekTo==='function'){player.seekTo(0,true);}
+   player.playVideo();
+  }catch(e){}
+ }else{
+  wantPlay=true;
+ }
 }
+function pauseFilm(){
+ wantPlay=false;
+ if(player && typeof player.pauseVideo==='function'){
+  try{player.pauseVideo();}catch(e){}
+ }
+}
+
+/* Page-turn maths: p = how far the turning page has lifted (0 = flat, 1 = edge-on) */
+const FRAMES=28;
+const RAD=Math.PI/180;
+function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function buildFrames(dir,fn){
+ const out=[];
+ for(let i=0;i<=FRAMES;i++){
+  const t=i/FRAMES, e=easeInOut(t), p=dir>0?e:1-e, f=fn(p);
+  f.offset=t; out.push(f);
+ }
+ return out;
+}
+
+function startTurn(id,opts){
+ opts=opts||{};
+ if(turning||id===currentScreen||SCREEN_ORDER.indexOf(id)<0) return false;
+
+ const from=screenEl(currentScreen), to=screenEl(id), body=document.body;
+ const dir=typeof opts.dir==='number'?opts.dir:(SCREEN_ORDER.indexOf(id)>SCREEN_ORDER.indexOf(currentScreen)?1:-1);
+ let targetIndex=shownIndex+dir;
+ turning=true;
+
+ if(opts.push){
+  targetIndex=shownIndex+1;
+  try{history.pushState({screen:id,i:targetIndex},'');}catch(e){}
+ }else if(typeof opts.i==='number'){
+  targetIndex=opts.i;
+ }
+
+ if(currentScreen==='film') pauseFilm();
+ if(id==='film' && opts.play) playFilm(!!opts.restart);
+
+ const reduce=prefersReducedMotion()||!canAnimate;
+ const W=document.documentElement.clientWidth||window.innerWidth;
+ const H=window.innerHeight;
+ const sy=window.pageYOffset||0;
+ const leavingIsLetter=(from.id==='letter');
+
+ /* Lift both pages out of the flow so they can overlap, keeping the visitor's scroll position */
+ body.classList.add('is-turning');
+ body.classList.toggle('rm',reduce);
+ from.classList.add('is-leaving');
+ if(leavingIsLetter){from.style.height=H+'px';from.style.minHeight='0';from.scrollTop=sy;}
+ else{from.style.top=(-sy)+'px';}
+ to.classList.add('active','is-entering');
+ to.scrollTop=0;
+ window.scrollTo(0,0);
+
+ const anims=[];
+ let fx=null, gloss=null, total;
+ const turner=dir>0?from:to, under=dir>0?to:from;
+
+ if(reduce){
+  /* Gentle dissolve for reduced motion / no Web Animations support */
+  total=canAnimate?360:0;
+  from.classList.add('pg-top'); to.classList.add('pg-under');
+  if(canAnimate) anims.push(from.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease',fill:'both'}));
+ }else{
+  const P=Math.max(1500,W*3.4);
+  const DUR=W<700?1000:1200;
+  turner.classList.add('pg-top'); under.classList.add('pg-under');
+
+  fx=document.createElement('div');
+  fx.className='turn-fx'; fx.setAttribute('aria-hidden','true');
+  fx.innerHTML='<i class="turn-ambient"></i><i class="turn-edge"></i>';
+  gloss=document.createElement('div');
+  gloss.className='turn-gloss'; gloss.setAttribute('aria-hidden','true');
+  document.body.appendChild(fx); document.body.appendChild(gloss);
+  const ambient=fx.firstChild, edge=fx.lastChild;
+
+  const pageTransform=function(p){return 'perspective('+P+'px) rotateY('+(-(p*90)).toFixed(2)+'deg)';};
+  const opt={duration:DUR,easing:'linear',fill:'both'};
+
+  anims.push(turner.animate(buildFrames(dir,function(p){
+   return {transform:pageTransform(p),opacity:p>.9?Math.max(0,(1-p)/.1):1};
+  }),opt));
+  anims.push(gloss.animate(buildFrames(dir,function(p){
+   return {transform:pageTransform(p),opacity:Math.min(1,p*1.7)};
+  }),opt));
+  anims.push(edge.animate(buildFrames(dir,function(p){
+   const th=p*90*RAD, x=W*Math.cos(th)*P/(P-W*Math.sin(th));
+   const o=(p<.04?p/.04:(p>.8?(1-p)/.2:1))*.95;
+   return {transform:'translate3d('+x.toFixed(1)+'px,0,0)',opacity:Math.max(0,o)};
+  }),opt));
+  anims.push(ambient.animate(buildFrames(dir,function(p){
+   return {opacity:+((1-p)*.9).toFixed(3)};
+  }),opt));
+  anims.push(under.animate(buildFrames(dir,function(p){
+   return {transform:'scale('+(.975+.025*p).toFixed(4)+')'};
+  }),opt));
+
+  total=DUR;
+  if(dir>0){
+   /* The next page's content settles in as the old page lifts away */
+   const kids=Array.prototype.filter.call(to.children,function(c){return !c.classList.contains('stars');});
+   const base=Math.round(DUR*.26);
+   kids.forEach(function(k,i){k.style.setProperty('--d',(base+i*55)+'ms');});
+   to.classList.add('rise');
+   total=Math.max(DUR,base+Math.max(0,kids.length-1)*55+600);
+  }
+ }
+
+ let done=false;
+ const finish=function(){
+  if(done) return; done=true;
+  anims.forEach(function(a){try{a.cancel();}catch(e){}});
+  from.classList.remove('active','is-leaving','pg-top','pg-under','rise');
+  from.style.height='';from.style.minHeight='';from.style.top='';
+  from.scrollTop=0;
+  to.classList.remove('is-entering','pg-top','pg-under','rise');
+  Array.prototype.forEach.call(to.children,function(k){k.style.removeProperty('--d');});
+  if(fx&&fx.parentNode) fx.parentNode.removeChild(fx);
+  if(gloss&&gloss.parentNode) gloss.parentNode.removeChild(gloss);
+  body.classList.remove('is-turning','rm');
+  window.scrollTo(0,0);
+  currentScreen=id; shownIndex=targetIndex; turning=false;
+  if(id==='film' && wantPlay && player && typeof player.playVideo==='function'){wantPlay=false;try{player.playVideo();}catch(e){}}
+  if(queued){
+   const q=queued; queued=null;
+   if(q.id!==currentScreen) startTurn(q.id,{dir:q.i<shownIndex?-1:1,i:q.i});
+  }
+ };
+ setTimeout(finish,total+40);
+ return true;
+}
+
+/* Existing entry points (used by the buttons in the page) */
+function showScreen(id){
+ startTurn(id,{push:true,play:id==='film'});
+}
+function returnToStory(){
+ startTurn('film',{push:true,play:true,restart:true});
+}
+
+/* Android back / forward buttons follow the book instead of leaving the site */
+window.addEventListener('popstate',function(e){
+ const st=e.state||{};
+ const id=SCREEN_ORDER.indexOf(st.screen)>=0?st.screen:'home';
+ const i=typeof st.i==='number'?st.i:0;
+ if(turning){queued={id:id,i:i};return;}
+ if(id!==currentScreen) startTurn(id,{dir:i<shownIndex?-1:1,i:i});
+});
+
+/* Letter language switch: the text fades out, swaps, and fades back in */
 function toggleLetterLanguage(){
+ if(langBusy||turning) return;
  const formal=document.getElementById('formalCopy');
  const colloquial=document.getElementById('colloquialCopy');
  const button=document.getElementById('vernacularToggle');
  const showingColloquial=colloquial.style.display==='block';
- formal.style.display=showingColloquial?'block':'none';
- colloquial.style.display=showingColloquial?'none':'block';
- button.textContent=showingColloquial?'انقر للعامية':'انقر للفصحى';
- document.getElementById('letter').scrollTo({top:0,behavior:'smooth'});
+ const outEl=showingColloquial?colloquial:formal;
+ const inEl=showingColloquial?formal:colloquial;
+ const label=showingColloquial?'انقر للعامية':'انقر للفصحى';
+ const reduce=prefersReducedMotion();
+ langBusy=true;
+ const swap=function(){
+  outEl.style.display='none';
+  outEl.style.opacity='';
+  inEl.style.transition='none';
+  inEl.style.opacity=reduce?'':'0';
+  inEl.style.display='block';
+  button.textContent=label;
+  window.scrollTo(0,0);
+  void inEl.offsetWidth;
+  inEl.style.transition='';
+  inEl.style.opacity='';
+  setTimeout(function(){langBusy=false;},reduce?0:320);
+ };
+ if(reduce){swap();return;}
+ outEl.style.opacity='0';
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(swap,300);
 }
 
-function returnToStory(){
- showScreen('film');
- if(player && typeof player.seekTo==='function'){
-  player.seekTo(0,true);
-  player.playVideo();
- }
-}
+/* Chapters ease into view as the letter is read */
+(function(){
+ if(!('IntersectionObserver' in window)||prefersReducedMotion()) return;
+ const chapters=document.querySelectorAll('#formalCopy .chapter');
+ if(!chapters.length) return;
+ const io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  });
+ },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ document.documentElement.classList.add('reveal-on');
+ chapters.forEach(function(c){io.observe(c);});
+})();
+
+/* Opening animation on the first screen only */
+(function(){
+ const home=document.getElementById('home'), inner=home&&home.querySelector('.home-inner');
+ if(!inner) return;
+ const drop=function(){home.classList.remove('intro');};
+ inner.addEventListener('animationend',drop,{once:true});
+ setTimeout(drop,2000);
+})();
 
 function onYouTubeIframeAPIReady(){
  player=new YT.Player('player',{
   videoId:'MDvtJcMZBfg',
   playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},
-  events:{onStateChange:function(e){
-   if(e.data===YT.PlayerState.ENDED){
-    document.getElementById('filmEnd').style.display='flex';
+  events:{
+   onReady:function(){
+    if(wantPlay && currentScreen==='film'){wantPlay=false;try{player.playVideo();}catch(e){}}
+   },
+   onStateChange:function(e){
+    if(e.data===YT.PlayerState.ENDED){
+     document.getElementById('filmEnd').style.display='flex';
+    }
    }
-  }}
+  }
  });
 }
 (function(){
