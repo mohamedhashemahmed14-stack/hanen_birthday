@@ -161,6 +161,84 @@ body.rm .screen.rise>*{animation:none!important}
  #letter .paper-title{font-size:30px;margin-bottom:22px;}
  #letter .paper-copy{font-size:18px;line-height:1.9;}
 }
+
+/* ===== MIDNIGHT AUBERGINE LETTER REDESIGN ===== */
+:root{--night:#09070f;--violet:#8c70aa;--lav:#eee7f5;--wine:#7d2948;--gold:#c7b3d6}
+#letter{
+ display:none;position:relative;isolation:isolate;min-height:100svh;height:100svh;width:100%;
+ padding:clamp(30px,6vh,64px) 18px 56px;overflow-x:hidden;overflow-y:auto;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;
+ background:radial-gradient(ellipse at 50% 12%,rgba(75,48,91,.30),transparent 48%),
+            radial-gradient(ellipse at 88% 72%,rgba(76,37,77,.16),transparent 42%),
+            linear-gradient(155deg,#100b18 0%,#09070f 52%,#120b19 100%);
+ scrollbar-width:thin;scrollbar-color:rgba(190,166,210,.25) transparent;
+}
+#letter.active{display:block}
+#letter:before,#letter:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+#letter:before{
+ inset:0;opacity:.34;
+ background-image:radial-gradient(1px 1px at 13% 16%,rgba(235,220,255,.75) 55%,transparent 100%),
+ radial-gradient(1px 1px at 82% 11%,rgba(221,197,245,.6) 55%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 91% 48%,rgba(235,220,255,.45) 55%,transparent 100%),
+ radial-gradient(1px 1px at 23% 73%,rgba(221,197,245,.45) 55%,transparent 100%),
+ radial-gradient(1px 1px at 67% 88%,rgba(235,220,255,.4) 55%,transparent 100%);
+}
+#letter:after{width:70vw;height:50vw;max-height:460px;max-width:620px;left:50%;top:12%;transform:translateX(-50%);border-radius:50%;background:rgba(112,74,143,.10);filter:blur(70px)}
+#letter .letter-scene{position:relative;z-index:1;width:min(100%,760px);max-height:none;margin:0 auto;text-align:center}
+#letter .letter-kicker{font:600 10px/1.8 Arial,sans-serif;letter-spacing:3.5px;color:#bda8cb;margin:0 0 14px;text-transform:uppercase}
+#letter .envelope{width:100%;max-width:none;margin:0 auto;filter:none}
+#letter .paper{
+ width:100%;max-height:none;overflow:visible;overflow-x:visible;overscroll-behavior:initial;
+ background:transparent;color:#eee7f5;padding:8px clamp(2px,3vw,24px) 24px;
+ border:0;border-radius:0;box-shadow:none;transform:none;isolation:auto;
+}
+#letter .paper:before,#letter .paper:after{display:none}
+#letter .seal{display:none}
+#letter .paper-title{
+ display:block;font:500 clamp(39px,9vw,62px)/1.12 Georgia,'Times New Roman',serif;
+ letter-spacing:-1.5px;color:#f0e8f5;margin:0 0 30px;
+ text-shadow:0 0 32px rgba(177,139,203,.12);
+}
+#letter .paper-copy{
+ max-width:650px;margin:0 auto;direction:rtl;text-align:right;
+ font:400 clamp(18px,4.5vw,21px)/2.05 'Amiri','Noto Naskh Arabic',serif;
+ color:#e6dfea;letter-spacing:0;
+}
+#letter .chapter{position:relative;margin:0 0 42px;padding:26px 0 0;border-top:1px solid rgba(190,163,207,.17)}
+#letter .chapter:first-child{border-top:0;padding-top:0}
+#letter .chapter-heading{
+ font:500 clamp(18px,4.4vw,22px)/1.6 'Noto Naskh Arabic','Amiri',serif;
+ color:#c9b4d8;text-align:center;margin:0 0 22px;letter-spacing:.1px;
+}
+#letter .chapter-number{display:block;font:500 9px/1.8 Arial,sans-serif;letter-spacing:2.8px;color:#8e789e;margin-bottom:5px;direction:ltr}
+#letter .paper-copy p{margin:0 0 1.45em;text-align:right;text-align-last:right;color:#e7e0eb}
+#letter .paper-copy p:last-child{margin-top:0;text-align:right;text-align-last:right;font-weight:400;color:#e7e0eb}
+#letter .chapter-ending{margin-top:10px;padding-top:30px}
+#letter .chapter-ending .chapter-heading{color:#d9c6e5}
+#letter .chapter-ending p:first-of-type{text-align:center;text-align-last:center;font-size:clamp(19px,4.8vw,23px);color:#f2eaf6}
+#letter .paper-copy p.playful-signoff{text-align:center;text-align-last:center;margin:25px 0 0;color:#d5b9e6;font-size:clamp(18px,4.5vw,22px)}
+#letter .vernacular-toggle,#letter .back-film{
+ display:block;margin:28px auto 0;padding:13px 25px;border:1px solid rgba(196,168,215,.32);
+ border-radius:999px;background:linear-gradient(135deg,#654879,#382742);color:#f5eff8;
+ font:600 15px 'Noto Naskh Arabic',Tahoma,serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.24);
+ position:relative;z-index:2;touch-action:manipulation;
+}
+#letter .back-film{margin-top:14px;background:rgba(255,255,255,.045);border-color:rgba(196,168,215,.18);font:500 13px Georgia,serif;letter-spacing:.35px;color:#d8c9e1}
+#letter .vernacular-toggle:active,#letter .back-film:active{transform:scale(.985)}
+#letter #colloquialCopy{display:none}
+#letter #colloquialCopy p{margin:0 0 1.5em}
+#letter .small-note{display:none}
+#letter .paper-copy{transition:opacity .3s ease}
+@media(max-width:480px){
+ #letter{padding:34px 20px 52px}
+ #letter .paper{padding:4px 0 22px}
+ #letter .paper-title{font-size:42px;margin-bottom:28px}
+ #letter .paper-copy{font-size:18px;line-height:2.05}
+ #letter .chapter{margin-bottom:36px;padding-top:22px}
+ #letter .chapter-heading{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){#letter:before{opacity:.25}}
+
 </style>
 </head>
 <body>
@@ -195,28 +273,35 @@ body.rm .screen.rise>*{animation:none!important}
 <div class="seal">♡</div>
 <div class="paper-title">To My Hanon ♡</div>
 <div class="paper-copy" dir="rtl" id="formalCopy" lang="ar">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">01 / THE BEGINNING</span>إلى حكايتنا الأولى</h3><p>يوم ميلادِك خاص جدا بالنسبالي. ❤️</p><p>فقد أخبرتكِ يوماً بشيء كنت أحمله لكِ في قلبي منذ أن كنا طفلين، واليوم وقد أتممتِ عامِك العشرين، أجدني ما زلت أحمل ذلك الشيء ذاته، ولكن بقلب يعرف الآن جيدا ما الذي يعنيه وجودِك فيه</p><p>عشرون عاما مرت من عمرِك، وما زلت اتعجب كيف استطاعت الأيام أن تأخذنا في كل هذه الطرق، ثم تترك في قلبي كل هذا اليقين بأنكِ الشخص الذي أريد أن أكمل معه الطريق</p><p>فأنا اليوم أجد نفسي أمام مشاعر أكبر من أن أصفها، وأمام حكاية لا أعرف كيف أختصرها في كلمات لكنني أعرف جيدا كم أنا ممتن لكل ما عشناه</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">02 / THE LITTLE THINGS</span>أشياء لا تشبه أحدًا</h3><p>لا أعرف معنى الانتماء، ولا أشعر به إلا معِك<br/>أنتِ أنا، وأنا هنا حيث أنتمي..<br/>أشعر في بعض الأحيان أننا توأم ملتصق، أعرفِك أكثر مما أعرف نفسي، أركض نحوك في تعاستي وأركض نحوك في فرحي لا أعرف معنى الأشياء إلا حين أراها بعينِك</p><p>لا أعلم كيف استطعت أن أختزل العالم أجمع في شخصِك، وكيف أصبحت كل الأشياء لكِ ولأجلِك وكيف لشخص يعتقد الجميع أنه أبكم أن يتحول معك إلى راديو مزعج لا يمكن إيقافه... أعتقد أنكِ تشعرين بذلك الآن 😂</p><p>حتى في لحظات البُعد، أستحضر إرثِك من داخلي، وأجدِك حاضرة في أدق تفاصيل يومي الأمر الذي قد يصيبني بالجنون أحياناً عند مرور أحد المارة، حين تذكرني تفصيلة عابرة بشيء يجمعنا.</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">03 / WHEN I MISS YOU</span>حين يصبح الغياب حاضرًا</h3><p>لا أعلم ماذا يعني أن يشبع الإنسان بإنسان، فيكتفي من النوم والطعام والشراب، ويكتفي من البشر كافة، ولا يريد سوى ان يبقى سواه</p><p>ثلاثة أيام لا يجد فيها أشهى الطعام مكاناً في جوفه، ولا لحديث مئات البشر في عمله سبيلاً إلى قلبه ينفرد بكِ في خياله، ويحكي لكِ عن لحظات الصمت التي جمعته بك</p><p>أعتقد أن هذا هو سحرِك الذي لا أفهمه، والذي يشبه قصتنا التي لا تصدق</p><p>ففي قلب هذا العالم كله، استقررت بك، وأصبحت أرى فيكي وحدِك الاتجاه والغاية ،للمرة الأولى أعرف معنى أن يكون المرء مكتملا بكائن آخر، ومنغمساً في تفاصيله إلى حد الإكتفاء التام</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">04 / WHAT WE STILL HOPE FOR</span>ما بين الأمنية والحقيقة</h3><p>لو تعلمين كم من الأشياء تعجز الكلمات عن وصفها، وكم من المشاعر يسكنها الصمت، وكم مرة تمنيت لو أن المسافات تطوى فأكون بقربك، لا تحكمنا الأيام ولا يحول بيننا إنتظار</p><p>ولعلكِ لا تعلمين كم كنتي وما زلت سبباً في أن أواصل السعي، وكم من مرة كنتي فيها القوة التي تدفعني إلى الأمام حين يثقل علي الطريق، وجودك في حياتي يذكرني دائما بأن علي أن أحاول وأن أكون أفضل وأن أواصل السعي</p><p>فإن كان لي من هذه الرحلة ما أعتز به، فجزء كبير منه يعود إليكي لأنك كنت دون أن تدري، يداً تدفعني نحو الأمام، ونورا أستدل به حين تشتد عتمة الطريق</p><p>أرجو من الله أن تتوج مساعينا بلقاء طال انتظاره، وأن يأتي يوم ينكسر فيه هذا الصمت، فنسترد حديثنا، ونحكي عن كل ما أخفته الأيام في صدورنا، وكأن المسافات لم تكن</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">05 / I AM PROUD OF YOU</span>فخورة بكِ دائمًا</h3><p>وأريدك أن تعلمي أنني أقدرِك، وأقدر كل ما بذلتِه من أجلي ليس فقط فيما صنعتِه من أجل يوم ميلادي، وما حملته رسالتِك والسنوات التي تشاركناها معاً من دفءٍ وصدقٍ وإبداع، بل أقدر فيكِ شيئاً أعمق من ذلك بكثير.</p><p>أُقدر قدرتِك على التماسك رغم ما يثقل القلب، وعلى احتمال البُعد وما يرافقه من صمت واشتياق، وأُقدر محاولاتِك الدائمة لأن نكون على صواب، وأن تختاري ما ترينه خيرًا، حتى حين يكون ذلك شاقاً على قلبِك، وحتى حين تتعارض رغباتِك مع ما تمليه عليكِ قناعاتِك</p><p>أعلم أن الأمر ليس هيناً، وأن وراء هذا التماسك قلباً يشعر ويتألم ويشتاق، وربما يخوض صراعات لا يعلم عنها أحد</p><p>شكرا لأنكِ، رغم كل شيء ما زلتِ تمنحيني من مشاعرِك ما يجعلني أشعر أنني لم أكن يوماً عابراً في قلبِك ❤️</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">06 / MY PRAYERS FOR YOU</span>دعوات لا تنتهي</h3><p>أدعو الله أن يكون عامِك الجديد بداية لكل ما تمنيتي ، وأن يكتب لكِ من الخير ما يفوق أحلامِك، وأن تلقى روحِك السلام والسكينة، وأن تبقى ابتسامتِك كما عاهدتها دائماً</p><p>و أتمنى أن تكون هذه السنة مليئة بالأشياء التي تشبهك، وأن تجدي فيها من الفرح ما يليق بقلبِك، ومن الطمأنينة ما يريح روحِك، وأن تظلي دائماً قادرة على رؤية الجمال في الأشياء الصغيرة التي تحبينها،،<br/>وأن يأتي يوماً أكون فيه شاهداً على كل فرح تمنيته لكِ من بعيد، وأن أشاركك تفاصيل الحياة التي طالما تخيلتها معِك، وأن نصنع معاً ذكريات أجمل من كل ما مضى، وحتى يحين ذلك اليوم، ستظلين أمنية لا تشبه سواها، ودعاء لا يغيب</p></section><section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">07 / UNTIL WE CONTINUE</span>وإلى أن نكمل الحكاية...</h3><p>كل عام وأنتِ أقرب إلى قلبي مما لا تستطيع المسافات أن تبعدك. ❤️</p><p>⁦♡⁩ كل سنة وانتِ اوسم وسيمة ⁦⁦♡⁩</p></section></div>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">01 / THE BEGINNING</span>بداية الحكاية</h3>
+<p>يوم ميلادِك خاص جدا بالنسبالي ❤️</p>
+<p>فقد أخبرتكِ يوماً بشيء كنت أحمله لكِ في قلبي منذ أن كنا طفلين، واليوم وقد أتممتِ عامِكِ العشرين، أجدني ما زلت أحمل ذلك الشيء ذاته، ولكن بقلب يعرف الآن جيدا ما الذي يعنيه وجودِك فيه.</p>
+<p>عشرون عاماً مرت من عمرِك، وما زلت أتعجب كيف استطاعت الأيام أن تأخذنا في كل هذه الطرق، ثم تترك في قلبي كل هذا اليقين بأنكِ الشخص الذي أريد أن أكمل معه الطريق.</p>
+<p>فأنا اليوم أجد نفسي أمام مشاعر أكبر من أن أصفها، وأمام حكاية لا أعرف كيف أختصرها في كلمات، لكنني أعرف جيدا كم أنا ممتن لكل ما عشناه.</p></section>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">02 / BELONGING</span>حيث أنتمي</h3>
+<p>لا أعرف معنى الانتماء، ولا أشعر به إلا معِك.<br>أنتِ أنا، وأنا هنا حيث أنتمي..</p>
+<p>أشعر في بعض الأحيان أننا توأم ملتصق، أعرفِك أكثر مما أعرف نفسي، أركض نحوك في تعاستي وأركض نحوك في فرحي، لا أعرف معنى الأشياء إلا حين أراها بعينِك.</p>
+<p>لا أعلم كيف استطعت أن أختزل العالم أجمع في شخصِك، وكيف أصبحت كل الأشياء لكِ ولأجلِك، وكيف لشخص يعتقد الجميع أنه أبكم أن يتحول معك إلى راديو مزعج لا يمكن إيقافه... أعتقد أنكِ تشعرين بذلك الآن 😂</p></section>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">03 / LITTLE THINGS</span>تفاصيل لا تغيب</h3>
+<p>حتى في لحظات البُعد، أستحضر إرثِك من داخلي، وأجدِك حاضرة في أدق تفاصيل يومي، الأمر الذي قد يصيبني بالجنون أحياناً عند مرور أحد المارة، حين تذكرني تفصيلة عابرة بشيء يجمعنا.</p>
+<p>لا أعلم ماذا يعني أن يشبع الإنسان بإنسان، فيكتفي من النوم والطعام والشراب، ويكتفي من البشر كافة، ولا يريد سوى أن يبقى سواه.</p>
+<p>فلا يجد فيها أشهى الطعام مكاناً في جوفه، ولا لحديث مئات البشر في عمله سبيلاً إلى قلبه، ينفرد بكِ في خياله ويحكي لكِ عن لحظات الصمت التي جمعته بك.</p></section>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">04 / BEYOND DISTANCE</span>ما يخفيه الصمت</h3>
+<p>لو تعلمين كم من المشاعر يسكنها الصمت، وكم مرة تمنيت لو أن المسافات تُطوى فأكون بقربك، لا تحكمنا الأيام ولا يحول بيننا انتظار.</p>
+<p>وكم كنتِ وما زلتِ سبباً في أن أواصل السعي، وكم من مرة كنتِ فيها القوة التي تدفعني إلى الأمام حين يثقل عليّ الطريق.</p>
+<p>أرجو من الله أن تتوج مساعينا بلقاء طال انتظاره، وأن يأتي يوم ينكسر فيه هذا الصمت، فنسترد حديثنا، ونحكي عن كل ما أخفته الأيام في صدورنا، وكأن المسافات لم تكن.</p></section>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">05 / WHAT I ADMIRE</span>ما أقدّره فيكِ</h3>
+<p>وأريدك أن تعلمي أنني أقدّرِك، وأقدّر كل ما بذلتِه من أجلي، ليس فقط فيما صنعتِه من أجل يوم ميلادي، وما حملته رسالتِك والسنوات التي تشاركناها معاً من دفء وصدق وإبداع، بل أقدّر فيكِ شيئاً أعمق من ذلك بكثير..</p>
+<p>أُقدّر قدرتِك على التماسك رغم ما يثقل القلب، وعلى احتمال البُعد وما يرافقه من صمت واشتياق، وأُقدّر محاولاتِك الدائمة لأن نكون على صواب، وأن تختاري ما ترينه خيراً، حتى حين يكون ذلك شاقاً على قلبِك. أعلم أن الأمر ليس هيناً، وأن وراء هذا التماسك قلباً يشعر ويتألم ويشتاق.</p>
+<p>شكراً لأنكِ رغم كل شيء ما زلتِ تمنحينني من مشاعرِك ما يجعلني أشعر أنني لم أكن يوماً عابراً في قلبِك ❤️</p></section>
+<section class="chapter"><h3 class="chapter-heading"><span class="chapter-number">06 / MY WISHES FOR YOU</span>أمنياتي لكِ</h3>
+<p>أدعو الله أن يكون عامِكِ الجديد بداية لكل ما تمنيتِ، وأن يكتب لكِ من الخير والنجاح ما يفوق أحلامِك، وأن تلقى روحِك السلام والسكينة، وتبقى ابتسامتِك كما عهدتُها دائماً.</p>
+<p>وأن تكون هذه السنة مليئة بالأشياء التي تشبهِك، وتجدي فيها من الطمأنينة والفرح ما يليق بقلبِك، وتظلي دائماً قادرة على رؤية الجمال في الأشياء الصغيرة التي تحبينها.</p>
+<p>وأن يأتي يوماً أكون فيه شاهداً على كل فرح تمنيته لكِ من بعيد، وأن أشاركك تفاصيل الحياة التي طالما تخيلتها معِك، وأن نصنع معاً ذكريات أجمل من كل ما مضى، وحتى يحين ذلك اليوم، ستظلين أمنية لا تشبه سواها، ودعاء لا يغيب.</p></section>
+<section class="chapter chapter-ending"><h3 class="chapter-heading"><span class="chapter-number">07 / UNTIL THAT DAY</span>إلى أن يأتي ذلك اليوم</h3>
+<p>كل عام وأنتِ أقرب إلى قلبي مما لا تستطيع المسافات أن تبعدك. ❤️</p>
+<p class="playful-signoff">♡ كل سنة وانتِ اوسم وسيمة ♡</p></section>
+</div>
 <div class="paper-copy" dir="rtl" id="colloquialCopy" lang="ar">
 <p>أنا بكره كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
 <p>قبل ما تطلبي مني إني أتمنى حاجة في عيد ميلادي، كنت اتمنيت إني أقدر أتخطى كل عائق ملوش لازمة ولا فايدة، لكنه مفروض في سكتنا.</p>
@@ -412,6 +497,7 @@ function toggleLetterLanguage(){
  const formal=document.getElementById('formalCopy');
  const colloquial=document.getElementById('colloquialCopy');
  const button=document.getElementById('vernacularToggle');
+ const letter=document.getElementById('letter');
  const showingColloquial=colloquial.style.display==='block';
  const outEl=showingColloquial?colloquial:formal;
  const inEl=showingColloquial?formal:colloquial;
@@ -425,6 +511,7 @@ function toggleLetterLanguage(){
   inEl.style.opacity=reduce?'':'0';
   inEl.style.display='block';
   button.textContent=label;
+  letter.scrollTop=0;
   window.scrollTo(0,0);
   void inEl.offsetWidth;
   inEl.style.transition='';
@@ -433,6 +520,7 @@ function toggleLetterLanguage(){
  };
  if(reduce){swap();return;}
  outEl.style.opacity='0';
+ letter.scrollTo({top:0,behavior:'smooth'});
  window.scrollTo({top:0,behavior:'smooth'});
  setTimeout(swap,300);
 }
