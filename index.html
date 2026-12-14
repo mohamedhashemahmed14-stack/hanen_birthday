@@ -37,8 +37,13 @@ h1{font-size:clamp(35px,9vw,58px);line-height:1.05;margin:18px 0 4px;font-weight
 #film{background:radial-gradient(ellipse at 50% 0%,#29244b,#10132c 70%);align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:16px}
 .section-title{font-size:clamp(28px,7vw,40px);font-weight:500;margin:0;color:#f1e7ff}
 .section-sub{font:13px Arial,sans-serif;color:#c9c1dc;margin:0}
-.video-shell{width:min(100%,760px);aspect-ratio:16/9;background:#080914;border:1px solid #bda4e955;border-radius:16px;overflow:hidden;box-shadow:0 15px 55px #050511aa}
+.video-shell{width:min(100%,760px);aspect-ratio:16/9;background:#080914;border:1px solid #bda4e955;border-radius:16px;overflow:hidden;box-shadow:0 15px 55px #050511aa;position:relative}
 #player{width:100%;height:100%}
+.film-poster{width:100%;height:100%;display:grid;place-items:center;position:relative;border:0;padding:0;cursor:pointer;color:#fff;background:#080914 url("https://i.ytimg.com/vi/MDvtJcMZBfg/hqdefault.jpg") center/cover no-repeat}
+.film-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09081722,#09081755)}
+.film-play{position:relative;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#ffffffdf;color:#51406a;box-shadow:0 6px 28px #08081788;font: bold 28px Arial,sans-serif;padding-left:5px;transition:transform .2s ease,background .2s ease}
+.film-poster:active .film-play{transform:scale(.94);background:#fff}
+.film-poster:focus-visible{outline:3px solid #ead8ff;outline-offset:-6px}
 #filmEnd{display:none;flex-direction:column;align-items:center;gap:14px;margin-top:4px}
 #letter{align-items:flex-start;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#51406a,#17152d 72%);padding:42px 18px 60px;overflow-y:auto;overscroll-behavior:contain}
 .letter-scene{width:min(100%,760px);text-align:center;margin:auto}
@@ -330,7 +335,7 @@ body.rm .screen.rise>*{animation:none!important}
 <div class="eyebrow">HANEN — A WORLD OF OUR MEMORIES</div>
 <h2 class="section-title">The Story Isn't Over</h2>
 <p class="section-sub">Some memories deserve to live forever.</p>
-<div class="video-shell"><div id="player"></div></div>
+<div class="video-shell"><div id="player"><button class="film-poster" type="button" onclick="startFilmPlayback()" aria-label="Play our story"><span class="film-play" aria-hidden="true">▶</span></button></div></div>
 <div id="filmEnd">
 <p class="section-sub">But every story has a little something left to say...</p>
 <button class="primary" onclick="showScreen('letter')">Read a Little Note ♡</button>
@@ -375,12 +380,12 @@ body.rm .screen.rise>*{animation:none!important}
 </div>
 <div class="paper-copy" dir="rtl" id="colloquialCopy" lang="ar">
 <p class="colloquial-opening">خليني أفضفض شوية، صدري ولع من اللغة العربية الفصحى.</p>
-<p>أنا بكره كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
+<p>أنا بكرهه كل حاجة وكل عقبة كانت سبب إننا منكونش مع بعض لحد دلوقتي، كان ممكن نكون مع بعض من عيد ميلادك اللي فات، لو الأمور كانت أسهل، ولو كانت بتتاخد بالطريقة دي من غير كل العقبات والقواعد اللي لازم نعدي عليها الأول.</p>
 <p>قبل ما تطلبي مني إني أتمنى حاجة في عيد ميلادي، كنت اتمنيت إني أقدر أتخطى كل عائق ملوش لازمة ولا فايدة، لكنه مفروض في سكتنا.</p>
 <p>واتمنيت نكون مع بعض، لأن دي مش مجرد أمنية بالنسبالي، دي الـ <span class="milestone-word">Milestone</span> الأهم في رحلتي، واللي كل اللي بسعى له في حياتي هو إني في يوم أحققها. ❤️</p>
 
 </div>
-<button class="vernacular-toggle" id="vernacularToggle" onclick="toggleLetterLanguage()" type="button">انقر للعامية</button><button class="back-film" onclick="returnToStory()" type="button">Back to Our Story</button><button class="final-replay" style="margin-top:14px" onclick="showScreen('finale')" type="button">One Last Thing ♡</button>
+<button class="vernacular-toggle" id="vernacularToggle" onclick="toggleLetterLanguage()" type="button">انقر للعامية</button><button class="back-film" onclick="returnToStory()" type="button">Back to Our Story</button><button class="final-replay" id="finaleButton" style="display:none;margin-top:14px" onclick="showScreen('finale')" type="button">One Last Thing ♡</button>
 
 </div>
 </div>
@@ -393,13 +398,13 @@ body.rm .screen.rise>*{animation:none!important}
     <div class="final-orbit" aria-hidden="true"><span>✦</span></div>
     <p class="final-kicker">A LITTLE THOUGHT TO END THE DAY</p>
     <h2 class="final-english">Some stories are too special to fit into a single day…</h2>
-    <p class="final-arabic" lang="ar" dir="rtl">ويمكن أجمل ما في الحكاية… إنها لسه بتتحكي. <span class="final-heart">♥</span></p>
+    <p class="final-arabic" lang="ar" dir="rtl">ويمكن أجمل ما في الحكاية… إن لسه فيها حكايات تتحكي. <span class="final-heart">♥</span></p>
     <p class="final-birthday">Happy Birthday, Hanony <span class="final-heart">♡</span></p>
     <button class="final-replay" onclick="replayStory()" type="button">Replay our story ↗</button>
   </div>
 </section>
 <script>
-let player, apiReady=false, endShown=false, wantPlay=false;
+let player, apiReady=false, endShown=false, wantPlay=false, youtubeApiLoading=false;
 
 /* ---------- Storybook navigation ----------
    Screens form a book: home (0) -> film (1) -> letter (2).
@@ -462,7 +467,7 @@ function startTurn(id,opts){
  }
 
  if(currentScreen==='film') pauseFilm();
- if(id==='film' && opts.play) playFilm(!!opts.restart);
+
 
  const reduce=prefersReducedMotion()||!canAnimate;
  const W=document.documentElement.clientWidth||window.innerWidth;
@@ -548,7 +553,7 @@ function startTurn(id,opts){
   body.classList.remove('is-turning','rm');
   window.scrollTo(0,0);
   currentScreen=id; shownIndex=targetIndex; turning=false;
-  if(id==='film' && wantPlay && player && typeof player.playVideo==='function'){wantPlay=false;try{player.playVideo();}catch(e){}}
+ 
   if(queued){
    const q=queued; queued=null;
    if(q.id!==currentScreen) startTurn(q.id,{dir:q.i<shownIndex?-1:1,i:q.i});
@@ -560,13 +565,13 @@ function startTurn(id,opts){
 
 /* Existing entry points (used by the buttons in the page) */
 function showScreen(id){
- startTurn(id,{push:true,play:id==='film'});
+ startTurn(id,{push:true});
 }
 function returnToStory(){
- startTurn('film',{push:true,play:true,restart:true});
+ startTurn('film',{push:true,restart:true});
 }
 function replayStory(){
- startTurn('film',{push:true,play:true,restart:true});
+ startTurn('film',{push:true,restart:true});
 }
 
 /* Android back / forward buttons follow the book instead of leaving the site */
@@ -598,6 +603,8 @@ function toggleLetterLanguage(){
   inEl.style.opacity=reduce?'':'0';
   inEl.style.display='block';
   button.textContent=label;
+  const finaleButton=document.getElementById('finaleButton');
+  if(finaleButton) finaleButton.style.display=showingColloquial?'none':'block';
   letter.scrollTop=0;
   window.scrollTo({top:0,left:0,behavior:'auto'});
   void inEl.offsetWidth;
@@ -639,13 +646,29 @@ function toggleLetterLanguage(){
  setTimeout(drop,2000);
 })();
 
+function startFilmPlayback(){
+ if(player && typeof player.playVideo==='function'){
+  try{player.playVideo();}catch(e){}
+  return;
+ }
+ wantPlay=true;
+ document.getElementById('player').innerHTML='<div id="yt-player" style="width:100%;height:100%"></div>';
+ if(window.YT && typeof YT.Player==='function'){
+  onYouTubeIframeAPIReady();
+ }else if(!youtubeApiLoading){
+  youtubeApiLoading=true;
+  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+  const first=document.getElementsByTagName('script')[0];first.parentNode.insertBefore(tag,first);
+ }
+}
 function onYouTubeIframeAPIReady(){
- player=new YT.Player('player',{
+ if(!wantPlay || !document.getElementById('yt-player')) return;
+ player=new YT.Player('yt-player',{
   videoId:'MDvtJcMZBfg',
-  playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},
+  playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,origin:location.origin},
   events:{
    onReady:function(){
-    if(wantPlay && currentScreen==='film'){wantPlay=false;try{player.playVideo();}catch(e){}}
+    if(wantPlay){wantPlay=false;try{player.playVideo();}catch(e){}}
    },
    onStateChange:function(e){
     if(e.data===YT.PlayerState.ENDED){
@@ -655,10 +678,6 @@ function onYouTubeIframeAPIReady(){
   }
  });
 }
-(function(){
- const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
- const first=document.getElementsByTagName('script')[0];first.parentNode.insertBefore(tag,first);
-})();
 </script>
 </body>
 </html>
